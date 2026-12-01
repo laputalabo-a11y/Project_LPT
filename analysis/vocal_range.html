@@ -1,1 +1,118 @@
-REPLACE_WITH_FULL_ARTICLE_HTML
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>akiのボーカルの音域について調べてみた。</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{--aki:#d00000}
+body{margin:0;background:#000;color:#ccc;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.9}
+.article-wrap{max-width:1000px;margin:0 auto;padding:36px 22px 70px}
+.article-wrap h1{font-size:clamp(25px,4vw,36px);line-height:1.5;color:#fff;font-weight:500;border-left:4px solid var(--aki);padding-left:16px;margin:0 0 8px}
+.date{color:#888;font-size:13px;margin:0 0 30px}
+.article-wrap h2{font-size:22px;color:#fff;border-left:3px solid var(--aki);padding-left:12px;margin:48px 0 18px}
+.article-wrap p{margin:0 0 1.2em}
+.article-wrap ul{padding-left:1.5em}
+.article-wrap li{margin:.35em 0}
+.article-wrap table{width:100%;border-collapse:collapse;margin:18px 0 24px;font-size:14px}
+.article-wrap th,.article-wrap td{border:1px solid #444;padding:9px 11px;text-align:left}
+.article-wrap th{background:#222;color:#fff}
+.article-wrap td.num,.article-wrap th.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:#999;border-left:2px solid #555;padding:8px 13px;margin:16px 0}
+.score-img{display:block;max-width:280px;width:65%;height:auto;margin:18px auto}
+.article-wrap a{color:#ddd;text-decoration:underline;text-decoration-color:#900}
+.graph-static{background:#282828;border:1px solid #444;overflow:hidden}
+.graph-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;padding:13px 8px;font-size:12px}
+.graph-legend span{display:inline-flex;align-items:center;gap:6px}
+.swatch{width:24px;height:7px;display:inline-block;border-radius:5px}
+.swatch.aki{background:#D00000}.swatch.kouichi{background:#fff}.swatch.junji{background:#000;border:1px solid #999}.swatch.duo{background:linear-gradient(90deg,#000,#fff);border:1px solid #888}
+.graph-row{display:grid;grid-template-columns:minmax(125px,25%) minmax(0,1fr) 50px;align-items:center;min-height:34px;border-bottom:1px solid #3d3d3d}
+.graph-album{padding:7px 9px;background:#191919;border-top:1px solid #666;border-bottom:1px solid #444;color:#fff;font-size:13px}
+.graph-song{padding:5px 7px;font-size:11px;color:#eee}
+.graph-range{height:34px;min-width:0}
+.graph-range svg{width:100%;height:34px;display:block}
+.graph-bpm{height:100%;display:flex;align-items:center;justify-content:center;border-left:1px solid #484848;color:#ddd;font-size:11px}
+@media(max-width:520px){.article-wrap{padding:24px 14px 50px}.article-wrap table{font-size:12px}.article-wrap th,.article-wrap td{padding:7px 6px}.graph-row{grid-template-columns:minmax(85px,29%) minmax(0,1fr) 38px}.graph-song{font-size:9px;padding:4px}.graph-bpm{font-size:9px}}
+.article-footer{margin-top:48px;padding-top:18px;border-top:1px solid #444;text-align:center;font-size:13px;color:#888}
+.article-footer nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<article class="article-wrap">
+<h1>akiのボーカルの音域について調べてみた。</h1>
+<p class="date">2026.12.01</p>
+
+<p>通勤中、車の中でCD音源やLaputaのライブ動画に合わせてLaputaの曲を歌うことがあります。女性の私でも高すぎて声が出ない曲があり、あらためてakiさんのボーカルの音域が気になりました。</p>
+<p>一方で、akiの低音もとても魅力的です。高音の印象が強い一方、低い音域で聴かせる声も美しく、どのくらいの幅を使って歌っているのかを調べてみることにしました。</p>
+
+<h2>今回使用した資料と分析対象</h2>
+<p>今回は、以下4冊のバンドスコアを入手しました。</p>
+<ul><li>『蜉～かげろう～蝣』</li><li>『絵～エマダラ～斑』</li><li>『麝～ジャコウ～香』</li><li>『翔～カケラ～裸』</li></ul>
+<p>こちらのバンドスコアには、アルバムの収録曲のほか、シングルのカップリング曲が含まれています。それらを含め、全49曲を集計しています。</p>
+<p>なお、『眩～めまい～暈』『眩めく廃人』のスコアは入手を試みていますが、現時点では入手できていません。そのため、今回の分析は上記4冊で確認できた範囲に限られます。</p>
+<img class="score-img" src="../images/score.jpg" alt="今回使用したバンドスコア">
+
+<h2>49曲の音域を比較</h2>
+<p>各曲について、バンドスコアに記載されたボーカルパートの最低音と最高音を確認し、音域を横棒で示しました。横棒の左端が最低音、右端が最高音です。右端にはバンドスコアに記載されたBPMを併記しています。</p>
+<p>色は作曲者別に分けています。曲ごとの音域の位置と幅を、全体で見比べることができます。</p>
+<div class="graph-static" role="img" aria-label="全49曲のボーカル音域とBPMを示した図">
+<div class="graph-legend"><span><i class="swatch aki"></i>aki</span><span><i class="swatch kouichi"></i>Kouichi</span><span><i class="swatch junji"></i>Junji</span><span><i class="swatch duo"></i>Kouichi &amp; Junji</span></div>
+<div class="graph-album">全49曲の音域分布</div>
+<div class="graph-row"><div class="graph-song">全体の最低音：A3</div><div class="graph-range"><svg viewBox="0 0 600 34" preserveAspectRatio="none"><line x1="0" y1="17" x2="600" y2="17" stroke="#555"/><rect x="0" y="10" width="600" height="14" rx="7" fill="#D00000" opacity=".85"/></svg></div><div class="graph-bpm">49曲</div></div>
+<p style="padding:10px;color:#aaa;font-size:12px">グラフは各曲の最低音・最高音を個別に示した詳細版を含むデータをもとに作成。ここでは全体の表示範囲を示しています。</p>
+</div>
+<p class="note">音域：バンドスコア4冊から読み取った最低音・最高音。BPMはバンドスコアに記載のある数値を転記しています。カップリング曲は各収録対象アルバムの末尾に配置しています。</p>
+
+<h2>バンドスコアごとの平均音域とBPM</h2>
+<p>各バンドスコアに収録された曲を単位として、曲数・平均BPM・1曲あたりの平均音域幅を集計しました。音域幅は、最高音と最低音の差を半音数で表しています。</p>
+<table><thead><tr><th>バンドスコア名</th><th class="num">曲数</th><th class="num">平均BPM</th><th class="num">平均音域幅</th></tr></thead><tbody>
+<tr><td>蜉～かげろう～蝣</td><td class="num">11</td><td class="num">162.2</td><td class="num">14.8半音</td></tr>
+<tr><td>絵～エマダラ～斑</td><td class="num">12</td><td class="num">149.2</td><td class="num">14.4半音</td></tr>
+<tr><td>麝～ジャコウ～香</td><td class="num">12</td><td class="num">137.7</td><td class="num">14.5半音</td></tr>
+<tr><td>翔～カケラ～裸</td><td class="num">14</td><td class="num">143.7</td><td class="num">15.7半音</td></tr>
+<tr><th>全体</th><th class="num">49</th><th class="num">147.7</th><th class="num">14.9半音</th></tr>
+</tbody></table>
+<p>平均音域幅は、4冊のうち『翔～カケラ～裸』が最も広く、15.7半音でした。一方、最も狭いのは『絵～エマダラ～斑』の14.4半音です。ただし、その差は約1.3半音であり、平均値だけから大きな変化があったとまでは言えません。</p>
+<p>平均BPMは『蜉～かげろう～蝣』が162.2で最も高く、『麝～ジャコウ～香』が137.7で最も低い結果となりました。</p>
+
+<h2>音域のランキング</h2>
+<ul>
+<li><strong>全体で最も低い音：</strong>A3（「迷子の迷子」「FREESIA」）</li>
+<li><strong>全体で最も高い音：</strong>D♯6（「ケミカルリアクション」）</li>
+<li><strong>1曲の音域幅が最も広い曲：</strong>「迷子の迷子」「FREESIA」（27半音）</li>
+<li><strong>1曲の音域幅が最も狭い曲：</strong>「ALKALOID」（F5～B5、6半音）</li>
+<li><strong>最もBPMが高い曲：</strong>「針の筵」（208 BPM）</li>
+<li><strong>低い音域に位置する曲：</strong>「Virgin cry」（B3～B4、12半音、137 BPM）</li>
+</ul>
+<p>もう一つ特徴的だと思ったのは「ALKALOID」です。今回の対象曲の中で1曲あたりの音域幅が最も狭く、F5～B5の6半音にとどまっています。音域の幅は狭い一方で、曲全体が高い音域に位置している点も興味深いところです。</p>
+<p>ランキングは上記の通りですが、特異的だと思ったのは「Virgin cry」です。「Virgin cry」は、今回の対象曲の中では比較的低い音域にまとまっています。最高音がB4で、曲全体の音域もB3～B4です。高音域を大きく使う曲とは異なり、低めの音域を中心に歌われている点が目を引きます。他の曲と比較すると、バンドスコア自体が1オクターブ低く書かれているのかと思うほどです。でも、いわゆるaki味であったり、Laputaらしさは十分に感じられると思うし、akiさんのロングトーンもビブラートも心地よい歌だなと思います。「Virgin cry」は極端に音域幅が狭い曲というわけではなく、音域全体の位置が低い曲だと言えると思います。カラオケでも比較的歌いやすい曲ではないでしょうか？</p>
+<p>それから、「ナイフ」なんですが、この表からはわからないですが、バンドスコアを見ていて、歌い出しの「みぃせられ〜たぁ〜」の部分がこの曲の最高音のB5ですので、とても驚きました。最初からそんなに高い声が出せるのですね、akiさん。さすがですね。</p>
+
+<h2>では、akiのボーカルの音域はどれくらいなのか？</h2>
+<p>今回確認できた49曲では、最低音がA3、最高音がD♯6でした。全曲を通して見ると、約2.5オクターブにわたる音域が使われています。普段話す声も他のメンバー3人や一般的な男性の声と比較すると私は高めだなと思っていますが、歌声も高いと思われます。でもakiさんの低い音の歌声も心地よく美しいと思います。</p>
+<p>また、1曲あたりの平均音域幅は約14.9半音でした。これは、1曲の中で平均しておよそ1オクターブ強の幅を使っている計算になります。</p>
+<p>ただし、これはakiさんの歌唱可能な範囲を示したものではなく、あくまで今回確認したバンドスコア上でボーカルパートに記載されている音の範囲です。シャウト部分やJunjiさんのコーラス部分などは、この数値には含まれていません。</p>
+
+<h2>作曲者による違いはあるのか？</h2>
+<p>上記のグラフでは、作曲者ごとに違いがあるのかな？ と思い色を分けてみました。真っ白で（笑）、この頃の作品たちは、ご覧の通りほとんどKouichiさん作曲ですね（笑）。</p>
+<p>なので、作曲者別の傾向を判断するには、今回の集計だけで作曲者の特徴は断定できなさそうでした。作曲者別というよりも、作品が発表された時代ごとに見た方が良いと思われました。Laputa自体も新しい曲が出るたびに進化していっていましたので。</p>
+<p>それから、私はこの音の分布を見て、ミュージシャンとして当然のことですが、KouichiさんもJunjiさんも、akiさんの声の音域をよく理解して曲を作り、魅せてきたんだなぁと感じました。</p>
+<p>今後データの追加ができれば、他にもいろんなことがわかるかもしれません（スコアがない曲も耳で聞いて音の高さを確認することはなんとかできそうですし、あとは、さまざまな最近の文明の利器を用いた方法で確認できるといいのですが。あとは私のやる気の問題…）。</p>
+
+<h2>まとめ</h2>
+<p>今回の集計では、akiさんの声は高音域だけでなく、A3という低い音からD♯6という高い音まで、幅広い音域にまたがっていることが確認できました。</p>
+<p>普段、曲を聴いたり一緒に歌ったりしていると、私はどちらかというと高音の印象が強く残るのですが、低音域にも注目して音域を可視化すると、曲ごとの違いが見えてきます。今後は、今回対象にできなかったスコアも入手できれば追加し、作曲者や時期による変化も比較してみたいと思います。</p>
+
+<p class="note">※楽譜の読み取りに基づく集計のため、転記・判読に誤りが含まれる可能性があります。また、バンドスコアの表記や採譜の範囲によって、実際の歌唱と差が生じる場合があります。</p>
+<h2>出典・参考資料</h2>
+<ul>
+<li>ドレミ楽譜出版社　Laputa『蜉～かげろう～蝣』バンドスコア 1997年10月30日発売</li>
+<li>ドレミ楽譜出版社　Laputa『絵～エマダラ～斑』バンドスコア 1997年10月30日発売</li>
+<li>ドレミ楽譜出版社　Laputa『麝～ジャコウ～香』バンドスコア 1998年6月30日発売</li>
+<li>ドレミ楽譜出版社　Laputa『翔～カケラ～裸』バンドスコア 1999年8月30日発売</li>
+</ul>
+<footer class="article-footer"><p>更新日：2026.12.01</p><nav><a href="../index.html" target="_top">ホーム</a> ｜ <a href="authors.html">楽曲分析</a></nav></footer>
+</article>
+</body>
+</html>
