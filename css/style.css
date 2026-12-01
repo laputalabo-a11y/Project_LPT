@@ -834,3 +834,14 @@ footer p {
     color: var(--aki);
     text-align: center !important;
 }
+/* 各記事ページの最上部タイトル：赤い左バーを外して中央揃え */
+.frame-content > .article-title {
+    border-left: none !important;
+    padding-left: 0 !important;
+    text-align: center !important;
+}
+.article-wrap h1.article-title {
+    border-left: none !important;
+    padding-left: 0 !important;
+    text-align: center !important;
+}
