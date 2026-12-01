@@ -844,4 +844,6 @@ footer p {
     border-left: none !important;
     padding-left: 0 !important;
     text-align: center !important;
+    font-size: 1.5em !important;
+    letter-spacing: 2px;
 }
