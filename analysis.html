@@ -1,40 +1,50 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>楽曲分析 | Project LPT</title>
-<link rel="stylesheet" href="css/style.css">
-<style>
-.analysis-index h2,.analysis-index h3{color:#fff;border-left:4px solid var(--aki);padding-left:10px}
-.analysis-index .intro{margin:12px 0 28px}
-.analysis-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:24px 0}
-.analysis-card{display:block;padding:18px 20px;border:1px solid #444;background:#101010;color:#ccc;text-decoration:none;transition:border-color .2s,background .2s}
-.analysis-card:hover{border-color:#990000;background:#181818}
-.analysis-card h3{margin:0 0 12px;font-size:18px}
-.analysis-card p{margin:0;color:#aaa;line-height:1.8;font-size:14px}
-.analysis-card .updated{display:block;margin:0 0 10px;color:#888;font-size:12px}
-.analysis-card .more{display:block;margin-top:15px;color:#ddd;font-size:13px;text-align:right}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楽曲分析 | Project LPT</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="frame-page">
-<main class="frame-content analysis-index">
-<h2>楽曲分析</h2>
-<p class="intro">Laputaの楽曲を、作品クレジットや音楽的なデータなど、さまざまな視点から分析しています。</p>
-<div class="analysis-list">
-<a class="analysis-card" href="analysis/vocal_range.html">
-<h3>akiのボーカルの音域について調べてみた。</h3>
-<p class="updated">更新日：2026.12.01</p>
-<p>バンドスコア4冊・全49曲を対象に、akiのボーカル音域とBPMを比較した分析です。</p>
-<span class="more">記事を読む　›</span>
-</a>
-<a class="analysis-card" href="analysis/authors.html">
-<h3>Laputaの作詞・作曲者の変遷</h3>
-<p class="updated">更新日：2026.08.20</p>
-<p>作品ごとの作詞者・作曲者の変遷を、クレジットと集計データから整理した分析です。</p>
-<span class="more">記事を読む　›</span>
-</a>
-</div>
+<body class="frame-page column-index">
+
+<main class="frame-content">
+    <h2>楽曲分析</h2>
+
+    <hr>
+
+    <section>
+        <h3>2026.12.01</h3>
+        <p>
+            <a href="analysis/vocal_range.html" class="column-link">
+                「akiのボーカルの音域について調べてみた。」
+            </a>
+        </p>
+        <p class="note">
+            バンドスコア4冊・全49曲を対象に、akiのボーカル音域とBPMを比較した分析
+        </p>
+    </section>
+
+    <hr>
+
+    <section>
+        <h3>2026.08.20</h3>
+        <p>
+            <a href="analysis/authors.html" class="column-link">
+                「Laputaの作詞・作曲者の変遷」
+            </a>
+        </p>
+        <p class="note">
+            作品ごとの作詞者・作曲者の変遷を、クレジットと集計データから整理した分析
+        </p>
+    </section>
+
+    <hr>
+
+    <p class="last-update">
+        Last Update : 2026.12.01
+    </p>
 </main>
+
 </body>
 </html>
