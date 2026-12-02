@@ -10,7 +10,7 @@
 body{margin:0;background:#000;color:#ccc;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.9}
 .article-wrap{max-width:1000px;margin:0 auto;padding:36px 22px 70px}
 .article-wrap h1{font-size:clamp(25px,4vw,36px);line-height:1.5;color:#fff;font-weight:500;border-left:4px solid var(--aki);padding-left:16px;margin:0 0 8px}
-.date{color:#888;font-size:13px;margin:0 0 30px}
+.date{color:#888;font-size:13px;margin:0 0 30px;text-align:right}
 .article-wrap h2{font-size:22px;color:#fff;border-left:3px solid var(--aki);padding-left:12px;margin:48px 0 18px}
 .article-wrap h3{font-size:17px;color:#eee;margin:28px 0 10px}
 .article-wrap p{margin:0 0 1.2em}
@@ -87,7 +87,7 @@ h1{margin:0 0 6px;text-align:center;color:#fff;font-family:Georgia,serif;font-we
 
 
 .article-footer{margin-top:48px;padding-top:18px;border-top:1px solid #444;text-align:center;font-size:13px;color:#888}
-.article-footer .updated{margin:0 0 10px}
+.article-footer .updated{margin:0 0 10px;text-align:right}
 .article-footer nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .article-footer a{color:#ddd;text-decoration:underline;text-decoration-color:#900}
 \n</style>
@@ -95,7 +95,7 @@ h1{margin:0 0 6px;text-align:center;color:#fff;font-family:Georgia,serif;font-we
 <body>
 <article class="article-wrap">
 <h1 class="article-title">akiのボーカルの音域について調べてみた。</h1>
-<p class="date">026.12.01</p>
+<p class="date">026.12.02<br>改訂：イタリア音名（ドレミ）とコード表記（C・D・Eなど）の対応を追記</p>
 
 <p>通勤中、車の中でCD音源やLaputaのライブ動画に合わせてLaputaの曲を歌うことがあります。女性の私でも高すぎて声が出ない曲があり、あらためてakiさんのボーカルの音域が気になりました。</p>
 <p>一方で、akiさんの低音もとても魅力的です。高音の印象が強い一方、低い音域で聴かせる声も美しく、どのくらいの幅を使って歌っているのかを調べてみることにしました。</p>
@@ -115,6 +115,10 @@ h1{margin:0 0 6px;text-align:center;color:#fff;font-family:Georgia,serif;font-we
 <h2>49曲の音域を比較</h2>
 <p>各曲について、バンドスコアに記載されたボーカルパートの最低音と最高音を確認し、音域を横棒で示しました。横棒の左端が最低音、右端が最高音です。右端にはバンドスコアに記載されたBPMを併記しています。</p>
 <p>色は作曲者別に分けています。曲ごとの音域の位置と幅を、全体で見比べることができます。</p>
+<h3>音名の見方</h3>
+<p>今回のグラフでは、音の高さを「C4」「C5」のようにアルファベットと数字で表しています。</p>
+<p>アルファベットはドレミファソラシに対応しており、C＝ド、D＝レ、E＝ミ、F＝ファ、G＝ソ、A＝ラ、B＝シを表します。</p>
+<p>数字は音の高さの区分を表します。例えば、C4は中央のド、C5はその1オクターブ上のド、C6はさらに1オクターブ上のドです。つまり、C4からC5までが1オクターブ、C5からC6までがさらに1オクターブとなります。</p>
 <div class="graph-embed"><div class="graph-static" role="img" aria-label="全49曲のボーカル音域とBPM。横棒は最低音から最高音までを示す。">
 <div class="graph-legend"><span><i class="swatch aki"></i>aki</span><span><i class="swatch kouichi"></i>Kouichi</span><span><i class="swatch junji"></i>Junji</span><span><i class="swatch duo"></i>Kouichi &amp; Junji</span></div>
 <div class="graph-head"><div>曲名（アルバム順）</div><div class="graph-axis">
@@ -342,21 +346,21 @@ h1{margin:0 0 6px;text-align:center;color:#fff;font-family:Georgia,serif;font-we
 
 <h2>音域のランキング</h2>
 <ul>
-<li><strong>全体で最も低い音：</strong>A3（「迷子の迷子」「FREESIA」）</li>
-<li><strong>全体で最も高い音：</strong>D♯6（「ケミカルリアクション」）</li>
+<li><strong>全体で最も低い音：</strong>A3（ラ）（「迷子の迷子」「FREESIA」）</li>
+<li><strong>全体で最も高い音：</strong>D♯6（レ♯）（「ケミカルリアクション」）</li>
 <li><strong>1曲の音域幅が最も広い曲：</strong>「迷子の迷子」「FREESIA」（27半音）</li>
-<li><strong>1曲の音域幅が最も狭い曲：</strong>「ALKALOID」（F5～B5、6半音）</li>
+<li><strong>1曲の音域幅が最も狭い曲：</strong>「ALKALOID」（F5（ファ）～B5（シ）、6半音）</li>
 <li><strong>最もBPMが高い曲：</strong>「針の筵」（208 BPM）</li>
-<li><strong>低い音域に位置する曲：</strong>「Virgin cry」（B3～B4、12半音、137 BPM）</li>
+<li><strong>低い音域に位置する曲：</strong>「Virgin cry」（B3（シ）～B4（シ）、12半音、137 BPM）</li>
 </ul>
-<p>ランキングは上記の通りですが、特異的だと思ったのは「Virgin cry」です。「Virgin cry」は、今回の対象曲の中では比較的低い音域にまとまっています。最高音がB4で、曲全体の音域もB3～B4です。高音域を大きく使う曲とは異なり、低めの音域を中心に歌われている点が目を引きます。
+<p>ランキングは上記の通りですが、特異的だと思ったのは「Virgin cry」です。「Virgin cry」は、今回の対象曲の中では比較的低い音域にまとまっています。最高音がB4（シ）で、曲全体の音域もB3（シ）～B4（シ）です。高音域を大きく使う曲とは異なり、低めの音域を中心に歌われている点が目を引きます。
     他の曲と比較すると、バンドスコア自体が1オクターブ低く書かれているのかと思うほどです。でも、いわゆるaki味であったり、Laputaらしさは十分に感じられると思うし、akiさんのロングトーンもビブラートも心地よい歌だなと思います。
     「Virgin cry」は極端に音域幅が狭い曲というわけではなく、音域全体の位置が低い曲だと言えると思います。カラオケでも比較的歌いやすい曲ではないでしょうか？</p>
-<p>もう一つ特徴的だと思ったのは「ALKALOID」です。今回の対象曲の中で1曲あたりの音域幅が最も狭く、F5～B5の6半音にとどまっています。音域の幅は狭い一方で、曲全体が高い音域に位置している点も興味深いところです。</p>
-<p>それから、「ナイフ」なんですが、この表からはわからないですが、バンドスコアを見ていて、歌い出しの「みぃせられ〜たぁ〜」の部分がこの曲の最高音のB5ですので、とても驚きました。最初からそんなに高い声が出せるのですね、akiさん。さすがですね。 </p>
+<p>もう一つ特徴的だと思ったのは「ALKALOID」です。今回の対象曲の中で1曲あたりの音域幅が最も狭く、F5（ファ）～B5（シ）の6半音にとどまっています。音域の幅は狭い一方で、曲全体が高い音域に位置している点も興味深いところです。</p>
+<p>それから、「ナイフ」なんですが、この表からはわからないですが、バンドスコアを見ていて、歌い出しの「みぃせられ〜たぁ〜」の部分がこの曲の最高音のB5（シ）ですので、とても驚きました。最初からそんなに高い声が出せるのですね、akiさん。さすがですね。 </p>
 
 <h2>では、akiのボーカルの音域はどれくらいなのか？</h2>
-<p>今回確認できた49曲では、最低音がA3、最高音がD♯6でした。全曲を通して見ると、約2.5オクターブにわたる音域が使われています。
+<p>今回確認できた49曲では、最低音がA3（ラ）、最高音がD♯6（レ♯）でした。全曲を通して見ると、約2.5オクターブにわたる音域が使われています。
     普段話す声も他のメンバー3人や一般的な男性の声と比較すると私は高めだなと思っていますが、歌声も高いと思われます。でもakiさんの低い音の歌声も心地よく美しいと思います。</p>
 <p>また、1曲あたりの平均音域幅は約14.9半音でした。これは、1曲の中で平均しておよそ1オクターブ強の幅を使っている計算になります。</p>
 <p>ただし、これはakiさんの歌唱可能な範囲を示したものではなく、あくまで今回確認したバンドスコア上でボーカルパートに記載されている音の範囲です。シャウト部分やJunjiさんのコーラス部分などは、この数値には含まれていません。</p>
@@ -368,7 +372,7 @@ h1{margin:0 0 6px;text-align:center;color:#fff;font-family:Georgia,serif;font-we
     <p>今後データの追加ができれば、他にもいろんなことがわかるかもしれません（スコアがない曲も耳で聞いて音の高さを確認することはなんとかできそうですし、あとは、さまざまな最近の文明の利器を用いた方法で確認できるといいのですが。あとは私のやる気の問題…）。</p>
 
 <h2>まとめ</h2>
-<p>今回の集計では、akiさんの声は高音域だけでなく、A3という低い音からD♯6という高い音まで、幅広い音域にまたがっていることが確認できました。</p>
+<p>今回の集計では、akiさんの声は高音域だけでなく、A3（ラ）という低い音からD♯6（レ♯）という高い音まで、幅広い音域にまたがっていることが確認できました。</p>
 <p>普段、曲を聴いたり一緒に歌ったりしていると、私はどちらかというと高音の印象が強く残るのですが、低音域にも注目して音域を可視化すると、曲ごとの違いが見えてきます。今後は、今回対象にできなかったスコアも入手できれば追加し、作曲者や時期による変化も比較してみたいと思います。</p>
 
 
@@ -383,7 +387,7 @@ h1{margin:0 0 6px;text-align:center;color:#fff;font-family:Georgia,serif;font-we
 </ul>
 
 <footer class="article-footer">
-  <p class="updated">更新日：026.12.01</p>
+  <p class="updated">更新日：026.12.02<br>改訂：イタリア音名（ドレミ）とコード表記（C・D・Eなど）の対応を追記</p>
   <nav aria-label="ページナビゲーション">
     <a href="../index.html" target="_top">ホーム</a>
     <span aria-hidden="true">｜</span>
