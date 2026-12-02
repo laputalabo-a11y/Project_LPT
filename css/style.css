@@ -847,3 +847,14 @@ footer p {
     font-size: 1.5em !important;
     letter-spacing: 2px;
 }
+
+
+/* HOME GA4 page view counter */
+.page-view-count {
+    margin: 12px 0;
+    color: #777777;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-align: center;
+}
