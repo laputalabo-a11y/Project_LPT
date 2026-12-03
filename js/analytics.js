@@ -17,8 +17,8 @@
   function loadPageViews() {
     var viewElement = document.getElementById("page-views");
 
-    // HOME以外のページには表示要素を自動生成する
-    if (!viewElement) {
+    // HOMEには既存のVIEW表示があるため、自動生成しない
+    if (!viewElement && !/\/home\.html$/.test(window.location.pathname || "")) {
       var counter = document.createElement("p");
       counter.className = "page-view-count";
       counter.innerHTML = 'VIEW <span id="page-views">...</span>';
