@@ -848,13 +848,19 @@ footer p {
     letter-spacing: 2px;
 }
 
-
-/* HOME GA4 page view counter */
+/* HOME GA4 page view counter: fixed at bottom-right */
 .page-view-count {
-    margin: 12px 0;
+    position: fixed;
+    right: 12px;
+    bottom: 8px;
+    z-index: 1000;
+    margin: 0;
+    padding: 3px 6px;
     color: #777777;
+    background: rgba(0, 0, 0, 0.72);
     font-family: "Courier New", monospace;
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 1px;
-    text-align: center;
+    text-align: right;
+    pointer-events: none;
 }
