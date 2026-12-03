@@ -848,12 +848,14 @@ footer p {
     letter-spacing: 2px;
 }
 
-/* HOME GA4 page view counter: fixed at bottom-right */
+/* Project LPT GA4 page view counter: fixed at bottom-right */
 .page-view-count {
     position: fixed;
+    left: auto;
     right: 12px;
     bottom: 8px;
     z-index: 1000;
+    width: max-content;
     margin: 0;
     padding: 3px 6px;
     color: #777777;
