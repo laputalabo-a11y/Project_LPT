@@ -8,14 +8,25 @@
   window.gtag("js", new Date());
   window.gtag("config", measurementId);
 
-  var script = document.createElement("script");
-  script.async = true;
-  script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
-  document.head.appendChild(script);
+  var gaScript = document.createElement("script");
+  gaScript.async = true;
+  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+  document.head.appendChild(gaScript);
 
-  // HOMEに表示するGA4ページ別閲覧数（JSONP）
-  var viewElement = document.getElementById("page-views");
-  if (viewElement) {
+  // DOM構築後に全ページ共通のVIEW表示を用意する
+  function loadPageViews() {
+    var viewElement = document.getElementById("page-views");
+
+    // HOME以外のページには表示要素を自動生成する
+    if (!viewElement) {
+      var counter = document.createElement("p");
+      counter.className = "page-view-count";
+      counter.innerHTML = 'VIEW <span id="page-views">...</span>';
+      document.body.appendChild(counter);
+      viewElement = document.getElementById("page-views");
+    }
+
+    var pagePath = window.location.pathname || "/home.html";
     var callbackName = "projectLptViewsCallback";
     var requestScript = document.createElement("script");
     var timeoutId = window.setTimeout(function () {
@@ -50,10 +61,16 @@
     };
 
     requestScript.src = "https://script.google.com/macros/s/AKfycbz4vpozD0qT-v1mZS1_KqjLfj8aG2y-gdA2OEpz8pShRjj-qX39oZrXLZFuC-OU8L4d/exec?path=" +
-      encodeURIComponent("/home.html") +
+      encodeURIComponent(pagePath) +
       "&callback=" + encodeURIComponent(callbackName) +
       "&_=" + Date.now();
 
     document.head.appendChild(requestScript);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadPageViews);
+  } else {
+    loadPageViews();
   }
 })();
