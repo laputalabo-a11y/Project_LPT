@@ -280,6 +280,55 @@
                 title="Project LPT content">
             </iframe>
 
+            <script>
+                (function () {
+                    const frame = document.getElementById("contentFrame");
+
+                    function resizeContentFrame() {
+                        if (window.innerWidth > 1024 || !frame.contentDocument) return;
+
+                        const doc = frame.contentDocument;
+                        const body = doc.body;
+                        const root = doc.documentElement;
+                        if (!body || !root) return;
+
+                        const height = Math.max(
+                            body.scrollHeight,
+                            body.offsetHeight,
+                            root.scrollHeight,
+                            root.offsetHeight
+                        );
+
+                        frame.style.height = height + "px";
+                    }
+
+                    frame.addEventListener("load", function () {
+                        if (window.innerWidth > 1024) return;
+
+                        resizeContentFrame();
+
+                        const doc = frame.contentDocument;
+                        if (doc && "ResizeObserver" in window) {
+                            const observer = new ResizeObserver(resizeContentFrame);
+                            observer.observe(doc.documentElement);
+                            if (doc.body) observer.observe(doc.body);
+                        }
+
+                        if (doc && doc.documentElement) {
+                            const mutationObserver = new MutationObserver(resizeContentFrame);
+                            mutationObserver.observe(doc.documentElement, {
+                                childList: true,
+                                subtree: true,
+                                attributes: true,
+                                characterData: true
+                            });
+                        }
+                    });
+
+                    window.addEventListener("resize", resizeContentFrame);
+                })();
+            </script>
+
         </main>
 
     </div>
