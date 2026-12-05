@@ -20,6 +20,30 @@
 </head>
 <body class="frame-page">
 
+<header class="mobile-direct-header">
+    <a href="home.html" aria-label="HOMEへ戻る">
+        <img src="images/project-lpt-logo.png" alt="Project LPT" class="site-logo">
+    </a>
+    <p class="site-subtitle">Laputa Analysis Project</p>
+</header>
+<nav class="mobile-direct-menu" aria-label="サイトメニュー">
+    <select aria-label="ページを選択" onchange="if(this.value) location.href=this.value">
+        <option value="">▼ MENU</option>
+        <option value="home.html">HOME</option>
+        <optgroup label="楽曲分析">
+            <option value="analysis.html">楽曲分析</option>
+            <option value="analysis/vocal_range.html">akiのボーカルの音域</option>
+        </optgroup>
+        <optgroup label="記事分析">
+            <option value="book.html">書籍からの分析</option>
+        </optgroup>
+        <option value="column.html">管理人のコラム</option>
+        <option value="about.html">ABOUT Project LPT</option>
+    </select>
+    <a href="https://projectlpt.bbs.wox.cc" target="_blank" rel="noopener noreferrer">掲示板</a>
+</nav>
+
+
 <main class="frame-content">
     <h2>Welcome to Project LPT</h2>
 
