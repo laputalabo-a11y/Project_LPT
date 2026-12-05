@@ -94,6 +94,29 @@ h1{margin:0 0 6px;text-align:center;color:#fff;font-family:Georgia,serif;font-we
     <script src="../js/analytics.js"></script>
 </head>
 <body>
+
+<header class="mobile-direct-header">
+    <a href="../home.html" aria-label="HOMEへ戻る">
+        <img src="../images/project-lpt-logo.png" alt="Project LPT" class="site-logo">
+    </a>
+    <p class="site-subtitle">Laputa Analysis Project</p>
+</header>
+<nav class="mobile-direct-menu" aria-label="サイトメニュー">
+    <select aria-label="ページを選択" onchange="if(this.value) location.href=this.value">
+        <option value="">▼ MENU</option>
+        <option value="../home.html">HOME</option>
+        <optgroup label="楽曲分析">
+            <option value="../analysis.html">楽曲分析</option>
+            <option value="../analysis/vocal_range.html">akiのボーカルの音域</option>
+        </optgroup>
+        <optgroup label="記事分析">
+            <option value="../book.html">書籍からの分析</option>
+        </optgroup>
+        <option value="../column.html">管理人のコラム</option>
+        <option value="../about.html">ABOUT Project LPT</option>
+    </select>
+    <a href="https://projectlpt.bbs.wox.cc" target="_blank" rel="noopener noreferrer">掲示板</a>
+</nav>
 <article class="article-wrap">
 <h1 class="article-title">akiのボーカルの音域について調べてみた。</h1>
 <p class="date">初版：026.12.01<br>改訂：026.12.02<br>内容：音名とBPMの説明を追加</p>
@@ -390,7 +413,7 @@ h1{margin:0 0 6px;text-align:center;color:#fff;font-family:Georgia,serif;font-we
 
 <footer class="article-footer">
   <nav aria-label="ページナビゲーション">
-    <a href="../index.html" target="_top">ホーム</a>
+    <a href="../home.html">ホーム</a>
     <span aria-hidden="true">｜</span>
     <a href="../analysis.html" target="_top">楽曲分析</a>
   </nav>
