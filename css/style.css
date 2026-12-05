@@ -868,3 +868,66 @@ footer p {
     text-align: right;
     pointer-events: none;
 }
+
+
+/* Mobile direct-page trial: HOME and vocal-range article only */
+.mobile-direct-header,
+.mobile-direct-menu {
+    display: none;
+}
+
+@media screen and (max-width: 1024px) {
+    .mobile-direct-header {
+        display: block;
+        padding: 16px 12px 14px;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+        background: #000;
+    }
+
+    .mobile-direct-header .site-logo {
+        display: block;
+        width: min(520px, 90%);
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .mobile-direct-menu {
+        display: flex;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+        padding: 12px 16px;
+        box-sizing: border-box;
+        background: #000;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-direct-menu select {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 11px 12px;
+        box-sizing: border-box;
+        background: #111;
+        color: var(--text-main);
+        border: 1px solid var(--border);
+        border-radius: 0;
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: 16px;
+    }
+
+    .mobile-direct-menu a {
+        display: flex;
+        flex: 0 0 30%;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        padding: 11px 12px;
+        background: #111;
+        border: 1px solid var(--border);
+        color: var(--text-main);
+        text-decoration: none;
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: 16px;
+    }
+}
