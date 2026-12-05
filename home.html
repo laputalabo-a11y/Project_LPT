@@ -14,11 +14,22 @@
 .news a:hover {
     color: #FFFFFF;
 }
+
+/* HOME下部の余白を調整 */
+.home-page .frame-content {
+    padding-bottom: 20px;
+}
+
+@media screen and (max-width: 1024px) {
+    .home-page .frame-content {
+        padding-bottom: 16px;
+    }
+}
 </style>
 
     <script src="js/analytics.js"></script>
 </head>
-<body class="frame-page">
+<body class="frame-page home-page">
 
 <header class="mobile-direct-header">
     <a href="home.html" aria-label="HOMEへ戻る">
