@@ -6,7 +6,9 @@
     window.dataLayer.push(arguments);
   };
   window.gtag("js", new Date());
-  window.gtag("config", measurementId);
+  var currentPath = window.location.pathname || "/";
+  var isSiteShell = currentPath === "/" || currentPath === "/index.html";
+  window.gtag("config", measurementId, { send_page_view: !isSiteShell });
 
   var gaScript = document.createElement("script");
   gaScript.async = true;
@@ -15,6 +17,9 @@
 
   // DOM構築後に全ページ共通のVIEW表示を用意する
   function loadPageViews() {
+    // The outer index page is only the site frame; count the HOME iframe once.
+    if (isSiteShell) return;
+
     var viewElement = document.getElementById("page-views");
 
     // HOMEには既存のVIEW表示があるため、自動生成しない
@@ -26,7 +31,9 @@
       viewElement = document.getElementById("page-views");
     }
 
-    var pagePath = window.location.pathname || "/home.html";
+    var pagePath = window.location.pathname || "/";
+    // HOME is canonically https://project-lpt.com/ even though its content is served in home.html.
+    if (pagePath === "/home.html") pagePath = "/";
     var callbackName = "projectLptViewsCallback";
     var requestScript = document.createElement("script");
     var timeoutId = window.setTimeout(function () {
