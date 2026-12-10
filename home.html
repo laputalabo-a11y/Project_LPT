@@ -20,14 +20,32 @@
     color: #FFFFFF;
 }
 
-/* HOME下部の余白を調整 */
+/* HOME下部の余白とVIEW表示を調整 */
 .home-page .frame-content {
-    padding-bottom: 20px;
+    padding-bottom: 4px;
+}
+
+.home-page .last-update {
+    margin-bottom: 8px;
+}
+
+.home-page .page-view-count {
+    position: static;
+    display: block;
+    width: max-content;
+    margin: 8px 0 0 auto;
+    padding: 3px 0;
+    color: #777777;
+    background: transparent;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-align: right;
 }
 
 @media screen and (max-width: 1024px) {
     .home-page .frame-content {
-        padding-bottom: 16px;
+        padding-bottom: 4px;
     }
 }
 </style>
