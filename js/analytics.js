@@ -32,8 +32,8 @@
     }
 
     var pagePath = window.location.pathname || "/";
-    // HOME is canonically https://project-lpt.com/ even though its content is served in home.html.
-    if (pagePath === "/home.html") pagePath = "/";
+    // The public canonical URL is /, but the existing counter endpoint stores HOME under /home.html.
+    // Keep this internal counter key so the existing HOME total remains available.
     var callbackName = "projectLptViewsCallback";
     var requestScript = document.createElement("script");
     var timeoutId = window.setTimeout(function () {
