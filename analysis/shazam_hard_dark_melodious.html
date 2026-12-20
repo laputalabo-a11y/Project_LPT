@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laputaの「ハード・ダーク・メロディアス」をShazamの数値から見る</title>
+<style>
+:root{
+  --fg:#1f2328; --fg-muted:#59636e; --bg:#ffffff; --bg-subtle:#f6f8fa; --bg-inset:#eff2f5;
+  --border:#d1d9e0; --border-muted:#d1d9e0b3; --link:#0969da;
+  --lap:#D00000; --lc:#78BCE8;
+  --note:#0969da; --tip:#1a7f37; --important:#8250df; --warning:#9a6700; --caution:#d1242f;
+  --label-bg:#fff8c5; --label-border:#d4a72c66; --label-fg:#7d4e00;
+  --zone:#d000000f; --zone-stroke:#d0000066;
+  --m-energy:#bc4c00; --m-valence:#1a7f37; --m-melod:#8250df; --m-acoustic:#6e7781; --m-dance:#9a6700;
+  --a1:#6f42c1; --a2:#3b5bdb; --a3:#0f8b8d; --a4:#2f9e44; --a5:#8a9a00; --a6:#e08e00; --a7:#8c6d46;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:"Hiragino Mincho ProN", "Yu Mincho", "Hiragino Mincho Pro", serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --fg:#f0f6fc; --fg-muted:#9198a1; --bg:#0d1117; --bg-subtle:#151b23; --bg-inset:#010409;
+    --border:#3d444d; --border-muted:#3d444db3; --link:#4493f8;
+    --note:#4493f8; --tip:#3fb950; --important:#ab7df8; --warning:#d29922; --caution:#f85149;
+    --label-bg:#bb800926; --label-border:#bb800966; --label-fg:#e3b341;
+    --zone:#d0000026; --zone-stroke:#ff4d4d80;
+    --m-energy:#f0883e; --m-valence:#3fb950; --m-melod:#ab7df8; --m-acoustic:#9198a1; --m-dance:#d29922;
+    --a1:#a371f7; --a2:#6e8cff; --a3:#39c5bb; --a4:#56d364; --a5:#c4d63a; --a6:#f2b01e; --a7:#c9a77a;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.75;word-wrap:break-word}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+.topbar{background:#25292e;color:#fff;height:48px;display:flex;align-items:center;padding:0 24px;font-size:14px;font-weight:600;letter-spacing:.02em}
+.topbar span{opacity:.7;font-weight:400;margin-left:10px}
+.page{max-width:980px;margin:0 auto;padding:32px 24px 80px}
+article > *:first-child{margin-top:0}
+h1,h2,h3,h4{font-weight:600;line-height:1.35;margin:28px 0 16px}
+h1{font-size:2em;padding-bottom:.3em;border-bottom:1px solid var(--border-muted);margin-top:8px}
+h2{font-size:1.5em;padding-bottom:.3em;border-bottom:1px solid var(--border-muted);margin-top:48px}
+h3{font-size:1.25em;margin-top:36px}
+h4{font-size:1em}
+p,ul,ol,details,table,blockquote,figure,.alert{margin:0 0 16px}
+ul,ol{padding-left:2em} li+li{margin-top:.25em}
+.lead{font-size:1.1em;color:var(--fg-muted);margin-top:-4px}
+.meta{color:var(--fg-muted);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 24px}
+.Label{display:inline-block;padding:0 7px;font-size:12px;font-weight:500;line-height:18px;border:1px solid var(--label-border);border-radius:2em;background:var(--label-bg);color:var(--label-fg);vertical-align:middle;margin-right:6px}
+code{font-family:var(--mono);font-size:85%;padding:.2em .4em;background:var(--bg-inset);border-radius:6px}
+small{color:var(--fg-muted);font-size:.85em}
+strong{font-weight:600}
+sup a{font-size:.8em}
+hr{height:.25em;padding:0;margin:32px 0;background:var(--border);border:0}
+
+/* toc */
+.toc{border:1px solid var(--border);border-radius:6px;background:var(--bg-subtle);padding:12px 20px;margin-bottom:24px}
+.toc strong{display:block;margin-bottom:4px}
+.toc ol{margin:0;padding-left:1.4em}
+.toc ol ol{margin-top:2px}
+
+/* alerts (GitHub style) */
+.alert{padding:8px 16px;border-left:.25em solid var(--c);color:var(--fg)}
+.alert > :last-child{margin-bottom:0}
+.alert .ttl{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--c);margin-bottom:4px;line-height:1.5}
+.alert .ttl svg{width:16px;height:16px;fill:currentColor;flex:none}
+.alert.note{--c:var(--note)} .alert.tip{--c:var(--tip)} .alert.important{--c:var(--important)} .alert.warning{--c:var(--warning)} .alert.caution{--c:var(--caution)}
+blockquote{padding:0 1em;color:var(--fg-muted);border-left:.25em solid var(--border)}
+
+/* tables */
+.table-scroll{overflow-x:auto;margin:0 0 16px;max-width:100%}
+.table-scroll table{margin:0}
+table{border-spacing:0;border-collapse:collapse;display:table;width:max-content;max-width:100%;font-size:14.5px;line-height:1.6}
+th,td{padding:6px 13px;border:1px solid var(--border);vertical-align:top}
+th{font-weight:600;background:var(--bg-subtle);text-align:left}
+tbody tr{background:var(--bg)} tbody tr:nth-child(2n){background:var(--bg-subtle)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.muted-row td{color:var(--fg-muted)}
+tr.sum td{font-weight:600;background:var(--bg-inset)}
+table.compact{font-size:13px} table.compact th,table.compact td{padding:3px 10px}
+.dot-lap,.dot-lc{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.dot-lap{background:var(--lap)} .dot-lc{background:var(--lc)}
+
+/* figures */
+figure{border:1px solid var(--border);border-radius:6px;padding:16px 16px 12px;background:var(--bg)}
+figcaption{color:var(--fg-muted);font-size:13.5px;line-height:1.6;margin-top:10px}
+figcaption b{color:var(--fg);font-weight:600}
+.chart{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .ring{fill:none;stroke:var(--border);stroke-width:1}
+.chart .spoke,.chart .grid{stroke:var(--border-muted);stroke-width:1}
+.chart .axisline{stroke:var(--fg-muted);stroke-width:1.2}
+.chart .tick{font-size:11.5px;fill:var(--fg-muted);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+.chart .axname{font-size:15px;font-weight:600;fill:var(--fg)}
+.chart .axsub{font-size:12.5px;fill:var(--fg-muted)}
+.chart .axtitle{font-size:13px;fill:var(--fg-muted)}
+.chart .xl{font-size:15px;font-weight:600;fill:var(--fg)}
+.chart .xs{font-size:12px;fill:var(--fg-muted)}
+.chart .eralabel{font-size:12.5px;fill:var(--fg-muted);font-weight:600}
+.chart .era{fill:transparent} .chart .era-alt{fill:var(--bg-subtle)}
+.chart .dl{font-size:13.5px;font-weight:600;fill:var(--c)}
+.chart .val{font-size:14px;font-weight:600;fill:var(--fg);font-variant-numeric:tabular-nums}
+.chart .poly{fill:var(--c);stroke:var(--c);stroke-linejoin:round}
+.chart .series .dot{fill:var(--c);stroke:var(--bg);stroke-width:1.5}
+.chart .series{transition:opacity .15s}
+.chart .series.is-off{opacity:0;pointer-events:none}
+.radar:has(.series:hover) .series:not(:hover){opacity:.2}
+.chart .line{fill:none;stroke:var(--c);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.chart .ln .dot{fill:var(--c);stroke:var(--bg);stroke-width:1.6}
+.chart .zone{fill:var(--zone);stroke:var(--zone-stroke);stroke-dasharray:5 4}
+.chart .zonelabel{font-size:12.5px;fill:var(--fg-muted)}
+.chart .pt{stroke:var(--bg);stroke-width:1}
+.chart .pt.lap{fill:var(--lap);fill-opacity:.62} .chart .pt.lc{fill:var(--lc);fill-opacity:.8}
+.chart .bar.lap{fill:var(--lap)} .chart .bar.lc{fill:var(--lc)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.chip{font:inherit;font-size:13.5px;line-height:1.4;color:var(--fg);background:var(--bg-subtle);border:1px solid var(--border);border-radius:2em;padding:3px 12px 3px 8px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:var(--fg-muted)}
+.chip .sw{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.chip.is-off{opacity:.45;text-decoration:line-through}
+.chip:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.legend-hint{font-size:12.5px;color:var(--fg-muted);margin:0 0 4px}
+
+/* verdict cards */
+.verdicts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}
+.verdict{border:1px solid var(--border);border-radius:6px;padding:12px 16px;background:var(--bg-subtle)}
+.verdict h4{margin:0 0 2px;font-size:1.05em}
+.verdict .st{display:inline-block;font-size:12.5px;font-weight:600;border-radius:2em;padding:0 8px;border:1px solid currentColor;margin-bottom:6px}
+.verdict.ok .st{color:var(--tip)} .verdict.mid .st{color:var(--warning)} .verdict.ng .st{color:var(--caution)}
+.verdict p{margin:0;font-size:14px;line-height:1.65}
+@media (max-width:760px){.verdicts{grid-template-columns:1fr} .page{padding:20px 14px 60px} h1{font-size:1.6em} figure{padding:10px 8px}}
+
+details{border:1px solid var(--border);border-radius:6px;padding:0 14px;background:var(--bg)}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--border-muted);color:var(--fg-muted);font-size:13.5px}
+@media print{.topbar,.legend,.legend-hint{display:none} .page{padding:0} details{display:block}}
+
+:root{--lap:#D00000;--lc:#78BCE8}
+.tipbox{position:fixed;z-index:9999;display:none;max-width:340px;padding:8px 11px;background:#171717;color:#fff;border:1px solid #777;border-radius:6px;font-size:12px;line-height:1.5;pointer-events:none;box-shadow:0 4px 16px #0005}
+.tip-target{cursor:help}
+
+/* Project LPT dark theme: GitHub-inspired */
+:root{
+ --fg:#e6edf3; --fg-muted:#9da7b3; --bg:#0d1117; --bg-subtle:#161b22; --bg-inset:#21262d;
+ --border:#30363d; --border-muted:#30363db3; --link:#58a6ff;
+ --lap:#ff4d5a; --lc:#78bce8;
+ --m-energy:#ff9b54; --m-valence:#56d6a5; --m-melod:#c49bff; --m-acoustic:#8b949e; --m-dance:#f2cc60;
+ --a1:#ff6b6b;--a2:#ffd166;--a3:#06d6a0;--a4:#4cc9f0;--a5:#c77dff;--a6:#f4a261;--a7:#a8dadc;
+}
+body{background:#0d1117;color:#e6edf3}
+figure{background:#252b33;border-color:#46515d}
+.table-scroll table,tbody tr{background:#0d1117}
+th{background:#161b22}
+tbody tr:nth-child(2n){background:#161b22}
+.chart .ring,.chart .spoke,.chart .grid{stroke:#596572}
+.chart .tick,.chart .xs,.chart .axtitle{fill:#c5ced8;stroke:#252b33}
+.chart .axname,.chart .xl{fill:#f0f3f6;stroke:none;font-weight:700}
+.chart .eralabel{fill:#e6edf3}
+#scatter .axtitle{fill:#e6edf3;stroke:none;font-weight:600}
+.series:hover polygon,.series:focus polygon{stroke-width:2;filter:drop-shadow(0 0 3px #ffffff66)}
+.series{cursor:pointer}
+.legend .chip{background:#21262d;color:#e6edf3;border-color:#46515d}
+
+/* Project LPT: red site marker bar */
+.topbar{background:#990000 !important;border-left:6px solid #ff4d5a}
+
+/* Project LPT article presentation */
+h2,h3{border-left:4px solid #990000;padding-left:12px;border-bottom:0}
+h2{padding-bottom:0}
+h3{padding-bottom:0}
+.created-date{margin-top:-12px;margin-bottom:22px;color:var(--fg-muted);font-size:13px;letter-spacing:.04em;text-align:right}
+.note-text{margin:18px 0 22px;padding:0;color:var(--fg-muted);font-size:14px;line-height:1.75}
+.note-text strong{color:var(--fg-muted);font-weight:400}
+.page-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;margin-top:42px;padding-top:18px;border-top:1px solid var(--border);text-align:center}
+.page-nav a{display:inline;padding:0;border:0;color:#D00000;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.page-nav a:hover{color:#fff;text-decoration:none}
+.page-view-count{margin:18px 0 0;text-align:right;color:var(--fg-muted);font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
+
+</style></head><body>
+<main class="page"><article>
+<h1>Laputaは本当に「ハード・ダーク・メロディアス」だったのか？</h1>
+<p class="created-date">作成日：026.12.20</p>
+<p>Laputaは1993年7月に、akiさんとTomoiさんを中心に結成されました。その結成当時のバンドイメージについて、akiさんは後年のインタビューで「ダーク・ハード・メロディアス」と即答しています<sup><a href="#ref1">[1]</a></sup>。
+  今回は、Shazamの曲ページから取得した解析値を使い、Laputaのアルバムごとの変化と、同じ時代に活動したLa'cryma Christiとの違いを見てみようと思います。
+  Shazamのスコアは、その定義や評価基準が公表されていないようなので、あくまで参考値ですが、そこから考察してみたいと思います。</p>
+
+<h2>Laputaのアルバムごとの変化</h2>
+<h3>Shazamの数値とは</h3>
+<p>Shazamの曲ページには、曲ごとに5つの解析値（<code>audioAnalysis</code>）が掲載されています。いずれも0〜1の範囲です。
+  項目名から連想できる意味を、今回の記事では次のように仮に読み替えてみました。</p>
+<div class="table-scroll"><table><thead><tr><th>数値</th><th>名前から連想される意味（推測）</th><th>この記事での仮の読み替え</th></tr></thead><tbody>
+<tr><td><code>energy</code></td><td>音の強さ、激しさ、密度</td><td><strong>ハード</strong>（高いほどハード寄り）</td></tr>
+<tr><td><code>valence</code></td><td>曲調の明るさ、前向きさ</td><td><strong>ダーク</strong>（低いほどダーク寄り）</td></tr>
+<tr><td><code>melodicness</code></td><td>旋律的であるかどうか</td><td><strong>メロディアス</strong>（高いほどメロディアス寄り）</td></tr>
+<tr><td><code>acousticness</code></td><td>アコースティックな音の度合い</td><td>補助指標</td></tr>
+<tr><td><code>danceability</code></td><td>リズムの乗りやすさ</td><td>補助指標</td></tr>
+</tbody></table></div>
+<p><small>備考：「名前から連想される意味」は、管理者の私、みょんの推測で、Shazamが公開している定義ではありません。
+  「仮の読み替え」は、akiさんの3つの言葉に近そうな数値を、今回の分析のために当てはめてみたものです。</small></p>
+<p class="note-text"><strong></strong>算出方法が分からないため、「energyが0.9だから激しい」と絶対的には判断できないのですが、同じ基準で取得した曲やアルバムの相対的な違いを見るために利用しました。BPM（曲のテンポ、速さ）は今回のハード・ダーク・メロディアスの比較には使用しませんでした。</p>
+
+<h3>取得できた範囲と分析対象</h3>
+<p>Shazamの中でLaputaのデータは115曲分あり、そのうち5項目すべての数値がそろった曲は92曲で、アルバムごとに数値をまとめました。
+  マキシシングル3作（Shape、Silent on-looker、深海）は除外し、Material Pleasuresはアルバムですが、Shazam上で数値が1曲分しかないため対象外としました。それと、『私が消える』はShazam上無かったです（笑）。</p>
+<p>アルバム別の比較では、数値がそろった曲が3曲以上ある10作品を対象にしております。</p>
+<p>以下の数値は、各アルバムについて5項目すべての数値がそろった収録曲を対象に算出した<strong>アルバムごとの平均値</strong>です。「収録数」は分析データ上の収録曲数、「数値あり」は5項目すべてを取得できた曲数を示します。</p>
+<div class="table-scroll"><table><thead><tr><th>作品名（略称）</th><th>発売日</th><th class="n">収録数</th><th class="n">数値あり</th><th class="n">energy</th><th class="n">valence</th><th class="n">melodicness</th><th class="n">acousticness</th><th class="n">danceability</th></tr></thead><tbody><tr><td>眩~めまい~暈（眩）</td><td>1995-02-24</td><td class="n">9</td><td class="n">9</td><td class="n">0.94</td><td class="n">0.81</td><td class="n">0.16</td><td class="n">0.49</td><td class="n">0.70</td></tr><tr><td>眩めく廃人（廃）</td><td>1996-02-25</td><td class="n">5</td><td class="n">5</td><td class="n">0.92</td><td class="n">0.69</td><td class="n">0.23</td><td class="n">0.56</td><td class="n">0.62</td></tr><tr><td>蜉～かげろう～蝣（蜉）</td><td>1996-10-23</td><td class="n">11</td><td class="n">8</td><td class="n">0.91</td><td class="n">0.70</td><td class="n">0.30</td><td class="n">0.56</td><td class="n">0.60</td></tr><tr><td>絵～エマダラ～斑（絵）</td><td>1997-06-25</td><td class="n">11</td><td class="n">11</td><td class="n">0.80</td><td class="n">0.52</td><td class="n">0.33</td><td class="n">0.55</td><td class="n">0.47</td></tr><tr><td>麝～ジャコウ～香（麝）</td><td>1998-03-18</td><td class="n">10</td><td class="n">10</td><td class="n">0.83</td><td class="n">0.67</td><td class="n">0.29</td><td class="n">0.58</td><td class="n">0.60</td></tr><tr><td>翔～カケラ～裸（翔）</td><td>1999-06-09</td><td class="n">10</td><td class="n">10</td><td class="n">0.84</td><td class="n">0.60</td><td class="n">0.25</td><td class="n">0.60</td><td class="n">0.55</td></tr><tr><td>楽～ヘブン～園（楽）</td><td>2001-03-16</td><td class="n">11</td><td class="n">10</td><td class="n">0.93</td><td class="n">0.57</td><td class="n">0.18</td><td class="n">0.44</td><td class="n">0.51</td></tr><tr><td>glitter（g）</td><td>2002-03-21</td><td class="n">6</td><td class="n">3</td><td class="n">0.96</td><td class="n">0.64</td><td class="n">0.17</td><td class="n">0.27</td><td class="n">0.73</td></tr><tr><td>誘～New Temptation～惑（誘）</td><td>2002-07-24</td><td class="n">12</td><td class="n">6</td><td class="n">0.91</td><td class="n">0.69</td><td class="n">0.24</td><td class="n">0.33</td><td class="n">0.63</td></tr><tr><td>Sparks Monkey（SM）</td><td>2003-04-23</td><td class="n">6</td><td class="n">3</td><td class="n">0.93</td><td class="n">0.55</td><td class="n">0.30</td><td class="n">0.42</td><td class="n">0.64</td></tr></tbody></table></div>
+<h3>1-3. アルバム別の形（レーダーチャート）</h3>
+<p>10作品の平均値を重ねています。凡例をクリックすると表示・非表示を切り替えられます。多角形にマウスを重ねると、そのアルバムの形が前面に浮かび上がります。</p>
+<div class="legend" data-radar-legend="radar-albums"><button type="button" class="chip" data-key="a1" aria-pressed="true"><span class="sw" style="background:#ff6b6b"></span><strong>眩</strong> <small>1995・n=9</small></button><button type="button" class="chip" data-key="a2" aria-pressed="true"><span class="sw" style="background:#ffd166"></span><strong>廃</strong> <small>1996・n=5</small></button><button type="button" class="chip" data-key="a3" aria-pressed="true"><span class="sw" style="background:#06d6a0"></span><strong>蜉</strong> <small>1996・n=8</small></button><button type="button" class="chip" data-key="a4" aria-pressed="true"><span class="sw" style="background:#4cc9f0"></span><strong>絵</strong> <small>1997・n=11</small></button><button type="button" class="chip" data-key="a5" aria-pressed="true"><span class="sw" style="background:#c77dff"></span><strong>麝</strong> <small>1998・n=10</small></button><button type="button" class="chip" data-key="a6" aria-pressed="true"><span class="sw" style="background:#f4a261"></span><strong>翔</strong> <small>1999・n=10</small></button><button type="button" class="chip" data-key="a7" aria-pressed="true"><span class="sw" style="background:#a8dadc"></span><strong>楽</strong> <small>2001・n=10</small></button><button type="button" class="chip" data-key="a8" aria-pressed="true"><span class="sw" style="background:#f72585"></span><strong>g</strong> <small>2002・n=3</small></button><button type="button" class="chip" data-key="a9" aria-pressed="true"><span class="sw" style="background:#b8f2e6"></span><strong>誘</strong> <small>2002・n=6</small></button><button type="button" class="chip" data-key="a10" aria-pressed="true"><span class="sw" style="background:#f9c74f"></span><strong>SM</strong> <small>2003・n=3</small></button></div>
+<svg id="radar-albums" class="chart radar" viewBox="0 0 760 560" role="img" xmlns="http://www.w3.org/2000/svg">
+<polygon points="380.0,226.0 412.3,249.5 400.0,287.5 360.0,287.5 347.7,249.5" class="ring"/>
+<polygon points="380.0,192.0 444.7,239.0 420.0,315.0 340.0,315.0 315.3,239.0" class="ring"/>
+<polygon points="380.0,158.0 477.0,228.5 440.0,342.5 320.0,342.5 283.0,228.5" class="ring"/>
+<polygon points="380.0,124.0 509.3,218.0 459.9,370.0 300.1,370.0 250.7,218.0" class="ring"/>
+<polygon points="380.0,90.0 541.7,207.5 479.9,397.5 280.1,397.5 218.3,207.5" class="ring"/>
+<line x1="380" y1="260" x2="380.0" y2="90.0" stroke="#56616d"/>
+<text x="380.0" y="52.0" text-anchor="middle" fill="#f0f3f6" font-size="14">energy</text>
+<line x1="380" y1="260" x2="541.7" y2="207.5" stroke="#56616d"/>
+<text x="577.8" y="195.7" text-anchor="middle" fill="#f0f3f6" font-size="14">valence</text>
+<line x1="380" y1="260" x2="479.9" y2="397.5" stroke="#56616d"/>
+<text x="502.3" y="428.3" text-anchor="middle" fill="#f0f3f6" font-size="14">melodicness</text>
+<line x1="380" y1="260" x2="280.1" y2="397.5" stroke="#56616d"/>
+<text x="257.7" y="428.3" text-anchor="middle" fill="#f0f3f6" font-size="14">acousticness</text>
+<line x1="380" y1="260" x2="218.3" y2="207.5" stroke="#56616d"/>
+<text x="182.2" y="195.7" text-anchor="middle" fill="#f0f3f6" font-size="14">danceability</text>
+<g class="series" data-key="a1" tabindex="0"><polygon points="380.0,100.0 510.8,217.5 395.5,281.4 330.7,327.8 266.6,223.2" fill="#ff6b6b" fill-opacity=".13" stroke="#ff6b6b" stroke-width="1.25" stroke-linejoin="round"/>
+<circle cx="380.0" cy="100.0" r="3.5" fill="#ff6b6b"/>
+<circle cx="510.8" cy="217.5" r="3.5" fill="#ff6b6b"/>
+<circle cx="395.5" cy="281.4" r="3.5" fill="#ff6b6b"/>
+<circle cx="330.7" cy="327.8" r="3.5" fill="#ff6b6b"/>
+<circle cx="266.6" cy="223.2" r="3.5" fill="#ff6b6b"/>
+<title>眩~めまい~暈（眩） n=9</title></g>
+<g class="series" data-key="a2" tabindex="0"><polygon points="380.0,102.9 492.2,223.5 403.2,291.9 324.2,336.7 280.4,227.6" fill="#ffd166" fill-opacity=".13" stroke="#ffd166" stroke-width="1.25" stroke-linejoin="round"/>
+<circle cx="380.0" cy="102.9" r="3.5" fill="#ffd166"/>
+<circle cx="492.2" cy="223.5" r="3.5" fill="#ffd166"/>
+<circle cx="403.2" cy="291.9" r="3.5" fill="#ffd166"/>
+<circle cx="324.2" cy="336.7" r="3.5" fill="#ffd166"/>
+<circle cx="280.4" cy="227.6" r="3.5" fill="#ffd166"/>
+<title>眩めく廃人（廃） n=5</title></g>
+<g class="series" data-key="a3" tabindex="0"><polygon points="380.0,104.7 493.6,223.1 409.9,301.1 323.5,337.7 282.6,228.3" fill="#06d6a0" fill-opacity=".13" stroke="#06d6a0" stroke-width="1.25" stroke-linejoin="round"/>
+<circle cx="380.0" cy="104.7" r="3.5" fill="#06d6a0"/>
+<circle cx="493.6" cy="223.1" r="3.5" fill="#06d6a0"/>
+<circle cx="409.9" cy="301.1" r="3.5" fill="#06d6a0"/>
+<circle cx="323.5" cy="337.7" r="3.5" fill="#06d6a0"/>
+<circle cx="282.6" cy="228.3" r="3.5" fill="#06d6a0"/>
+<title>蜉～かげろう～蝣（蜉） n=8</title></g>
+<g class="series" data-key="a4" tabindex="0"><polygon points="380.0,123.2 463.5,232.9 412.7,305.0 325.0,335.6 303.6,235.2" fill="#4cc9f0" fill-opacity=".13" stroke="#4cc9f0" stroke-width="1.25" stroke-linejoin="round"/>
+<circle cx="380.0" cy="123.2" r="3.5" fill="#4cc9f0"/>
+<circle cx="463.5" cy="232.9" r="3.5" fill="#4cc9f0"/>
+<circle cx="412.7" cy="305.0" r="3.5" fill="#4cc9f0"/>
+<circle cx="325.0" cy="335.6" r="3.5" fill="#4cc9f0"/>
+<circle cx="303.6" cy="235.2" r="3.5" fill="#4cc9f0"/>
+<title>絵～エマダラ～斑（絵） n=11</title></g>
+<g class="series" data-key="a5" tabindex="0"><polygon points="380.0,118.4 487.5,225.1 409.5,300.6 322.2,339.5 282.2,228.2" fill="#c77dff" fill-opacity=".13" stroke="#c77dff" stroke-width="1.25" stroke-linejoin="round"/>
+<circle cx="380.0" cy="118.4" r="3.5" fill="#c77dff"/>
+<circle cx="487.5" cy="225.1" r="3.5" fill="#c77dff"/>
+<circle cx="409.5" cy="300.6" r="3.5" fill="#c77dff"/>
+<circle cx="322.2" cy="339.5" r="3.5" fill="#c77dff"/>
+<circle cx="282.2" cy="228.2" r="3.5" fill="#c77dff"/>
+<title>麝～ジャコウ～香（麝） n=10</title></g>
+<g class="series" data-key="a6" tabindex="0"><polygon points="380.0,116.7 477.2,228.4 405.0,294.4 319.9,342.7 290.9,231.1" fill="#f4a261" fill-opacity=".13" stroke="#f4a261" stroke-width="1.25" stroke-linejoin="round"/>
+<circle cx="380.0" cy="116.7" r="3.5" fill="#f4a261"/>
+<circle cx="477.2" cy="228.4" r="3.5" fill="#f4a261"/>
+<circle cx="405.0" cy="294.4" r="3.5" fill="#f4a261"/>
+<circle cx="319.9" cy="342.7" r="3.5" fill="#f4a261"/>
+<circle cx="290.9" cy="231.1" r="3.5" fill="#f4a261"/>
+<title>翔～カケラ～裸（翔） n=10</title></g>
+<g class="series" data-key="a7" tabindex="0"><polygon points="380.0,101.1 472.5,230.0 397.8,284.5 336.3,320.1 297.9,233.3" fill="#a8dadc" fill-opacity=".13" stroke="#a8dadc" stroke-width="1.25" stroke-linejoin="round"/>
+<circle cx="380.0" cy="101.1" r="3.5" fill="#a8dadc"/>
+<circle cx="472.5" cy="230.0" r="3.5" fill="#a8dadc"/>
+<circle cx="397.8" cy="284.5" r="3.5" fill="#a8dadc"/>
+<circle cx="336.3" cy="320.1" r="3.5" fill="#a8dadc"/>
+<circle cx="297.9" cy="233.3" r="3.5" fill="#a8dadc"/>
+<title>楽～ヘブン～園（楽） n=10</title></g>
+<g class="series" data-key="a8" tabindex="0"><polygon points="380.0,96.2 483.5,226.4 396.7,282.9 353.4,296.7 261.4,221.5" fill="#f72585" fill-opacity=".13" stroke="#f72585" stroke-width="1.25" stroke-linejoin="round"/>
+<circle cx="380.0" cy="96.2" r="3.5" fill="#f72585"/>
+<circle cx="483.5" cy="226.4" r="3.5" fill="#f72585"/>
+<circle cx="396.7" cy="282.9" r="3.5" fill="#f72585"/>
+<circle cx="353.4" cy="296.7" r="3.5" fill="#f72585"/>
+<circle cx="261.4" cy="221.5" r="3.5" fill="#f72585"/>
+<title>glitter（g） n=3</title></g>
+<g class="series" data-key="a9" tabindex="0"><polygon points="380.0,104.7 492.4,223.5 404.0,293.0 346.9,305.6 278.7,227.1" fill="#b8f2e6" fill-opacity=".13" stroke="#b8f2e6" stroke-width="1.25" stroke-linejoin="round"/>
+<circle cx="380.0" cy="104.7" r="3.5" fill="#b8f2e6"/>
+<circle cx="492.4" cy="223.5" r="3.5" fill="#b8f2e6"/>
+<circle cx="404.0" cy="293.0" r="3.5" fill="#b8f2e6"/>
+<circle cx="346.9" cy="305.6" r="3.5" fill="#b8f2e6"/>
+<circle cx="278.7" cy="227.1" r="3.5" fill="#b8f2e6"/>
+<title>誘～New Temptation～惑（誘） n=6</title></g>
+<g class="series" data-key="a10" tabindex="0"><polygon points="380.0,101.3 468.9,231.1 409.6,300.8 338.0,317.8 276.0,226.2" fill="#f9c74f" fill-opacity=".13" stroke="#f9c74f" stroke-width="1.25" stroke-linejoin="round"/>
+<circle cx="380.0" cy="101.3" r="3.5" fill="#f9c74f"/>
+<circle cx="468.9" cy="231.1" r="3.5" fill="#f9c74f"/>
+<circle cx="409.6" cy="300.8" r="3.5" fill="#f9c74f"/>
+<circle cx="338.0" cy="317.8" r="3.5" fill="#f9c74f"/>
+<circle cx="276.0" cy="226.2" r="3.5" fill="#f9c74f"/>
+<title>Sparks Monkey（SM） n=3</title></g>
+</svg>
+<figcaption><b>図1　Laputaのアルバム別Shazam数値。</b>各作品の数値が取得できた曲の平均です。</figcaption>
+
+<h3>発売日と数値の変化（折れ線グラフ）</h3>
+<p>横軸は発売日、縦軸はShazamの数値です。背景はレーベルの時期に分けています。インディーズ期、東芝EMI期、日本クラウン期の流れも合わせて見られます。点にマウスを重ねると、作品名・数値・対象曲数が表示されます。</p>
+<p class="note-text">※図中の点にマウスポインターを重ねると詳細が表示されます（ツールチップ）。ツールチップ機能はPCでの閲覧を推奨します（スマートフォンでは表示されない場合があります）。</p>
+<svg id="lines" class="chart" viewBox="0 0 900 500" role="img" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="900" height="500" rx="8" fill="#0d1117"/>
+<rect x="65.0" y="45" width="135.4" height="365" fill="#17212b" opacity="1"/>
+<text x="132.7" y="30" text-anchor="middle" fill="#dce4ec" font-size="13">インディーズ</text>
+<rect x="200.4" y="45" width="393.3" height="365" fill="#1c191e" opacity="1"/>
+<text x="397.0" y="30" text-anchor="middle" fill="#dce4ec" font-size="13">東芝EMI</text>
+<rect x="593.7" y="45" width="241.3" height="365" fill="#24191d" opacity="1"/>
+<text x="714.3" y="30" text-anchor="middle" fill="#dce4ec" font-size="13">日本クラウン</text>
+<line x1="200.4" y1="45" x2="200.4" y2="410" stroke="#89939f" stroke-width="1" opacity=".55"/>
+<line x1="593.7" y1="45" x2="593.7" y2="410" stroke="#89939f" stroke-width="1" opacity=".55"/>
+<line x1="65" y1="410.0" x2="835" y2="410.0" stroke="#30363d" stroke-width="0.8"/>
+<text x="55" y="414.0" text-anchor="end" fill="#c5ced8" font-size="12">0.0</text>
+<line x1="65" y1="337.0" x2="835" y2="337.0" stroke="#30363d" stroke-width="0.8"/>
+<text x="55" y="341.0" text-anchor="end" fill="#c5ced8" font-size="12">0.2</text>
+<line x1="65" y1="264.0" x2="835" y2="264.0" stroke="#30363d" stroke-width="0.8"/>
+<text x="55" y="268.0" text-anchor="end" fill="#c5ced8" font-size="12">0.4</text>
+<line x1="65" y1="191.0" x2="835" y2="191.0" stroke="#30363d" stroke-width="0.8"/>
+<text x="55" y="195.0" text-anchor="end" fill="#c5ced8" font-size="12">0.6</text>
+<line x1="65" y1="118.0" x2="835" y2="118.0" stroke="#30363d" stroke-width="0.8"/>
+<text x="55" y="122.0" text-anchor="end" fill="#c5ced8" font-size="12">0.8</text>
+<line x1="65" y1="45.0" x2="835" y2="45.0" stroke="#30363d" stroke-width="0.8"/>
+<text x="55" y="49.0" text-anchor="end" fill="#c5ced8" font-size="12">1.0</text>
+<polyline points="65.0,66.5 159.6,72.7 221.8,76.5 285.1,116.3 353.9,106.0 469.6,102.3 636.6,68.7 732.2,58.4 764.5,76.6 835.0,69.3" fill="none" stroke="#ff6b6b" stroke-width="2.5"/>
+<circle class="tip-target" cx="65.0" cy="66.5" r="3.8" fill="#ff6b6b" stroke="#0d1117" stroke-width="1.2"><title>眩~めまい~暈（眩） / energy=0.94（n=9）</title><desc>眩~めまい~暈（眩） / energy=0.94（n=9）</desc></circle>
+<circle class="tip-target" cx="159.6" cy="72.7" r="3.8" fill="#ff6b6b" stroke="#0d1117" stroke-width="1.2"><title>眩めく廃人（廃） / energy=0.92（n=5）</title><desc>眩めく廃人（廃） / energy=0.92（n=5）</desc></circle>
+<circle class="tip-target" cx="221.8" cy="76.5" r="3.8" fill="#ff6b6b" stroke="#0d1117" stroke-width="1.2"><title>蜉～かげろう～蝣（蜉） / energy=0.91（n=8）</title><desc>蜉～かげろう～蝣（蜉） / energy=0.91（n=8）</desc></circle>
+<circle class="tip-target" cx="285.1" cy="116.3" r="3.8" fill="#ff6b6b" stroke="#0d1117" stroke-width="1.2"><title>絵～エマダラ～斑（絵） / energy=0.80（n=11）</title><desc>絵～エマダラ～斑（絵） / energy=0.80（n=11）</desc></circle>
+<circle class="tip-target" cx="353.9" cy="106.0" r="3.8" fill="#ff6b6b" stroke="#0d1117" stroke-width="1.2"><title>麝～ジャコウ～香（麝） / energy=0.83（n=10）</title><desc>麝～ジャコウ～香（麝） / energy=0.83（n=10）</desc></circle>
+<circle class="tip-target" cx="469.6" cy="102.3" r="3.8" fill="#ff6b6b" stroke="#0d1117" stroke-width="1.2"><title>翔～カケラ～裸（翔） / energy=0.84（n=10）</title><desc>翔～カケラ～裸（翔） / energy=0.84（n=10）</desc></circle>
+<circle class="tip-target" cx="636.6" cy="68.7" r="3.8" fill="#ff6b6b" stroke="#0d1117" stroke-width="1.2"><title>楽～ヘブン～園（楽） / energy=0.93（n=10）</title><desc>楽～ヘブン～園（楽） / energy=0.93（n=10）</desc></circle>
+<circle class="tip-target" cx="732.2" cy="58.4" r="3.8" fill="#ff6b6b" stroke="#0d1117" stroke-width="1.2"><title>glitter（g） / energy=0.96（n=3）</title><desc>glitter（g） / energy=0.96（n=3）</desc></circle>
+<circle class="tip-target" cx="764.5" cy="76.6" r="3.8" fill="#ff6b6b" stroke="#0d1117" stroke-width="1.2"><title>誘～New Temptation～惑（誘） / energy=0.91（n=6）</title><desc>誘～New Temptation～惑（誘） / energy=0.91（n=6）</desc></circle>
+<circle class="tip-target" cx="835.0" cy="69.3" r="3.8" fill="#ff6b6b" stroke="#0d1117" stroke-width="1.2"><title>Sparks Monkey（SM） / energy=0.93（n=3）</title><desc>Sparks Monkey（SM） / energy=0.93（n=3）</desc></circle>
+<polyline points="65.0,114.8 159.6,156.7 221.8,153.6 285.1,221.5 353.9,167.3 469.6,190.6 636.6,201.2 732.2,176.4 764.5,156.3 835.0,209.3" fill="none" stroke="#4cc9f0" stroke-width="2.5"/>
+<circle class="tip-target" cx="65.0" cy="114.8" r="3.8" fill="#4cc9f0" stroke="#0d1117" stroke-width="1.2"><title>眩~めまい~暈（眩） / valence=0.81（n=9）</title><desc>眩~めまい~暈（眩） / valence=0.81（n=9）</desc></circle>
+<circle class="tip-target" cx="159.6" cy="156.7" r="3.8" fill="#4cc9f0" stroke="#0d1117" stroke-width="1.2"><title>眩めく廃人（廃） / valence=0.69（n=5）</title><desc>眩めく廃人（廃） / valence=0.69（n=5）</desc></circle>
+<circle class="tip-target" cx="221.8" cy="153.6" r="3.8" fill="#4cc9f0" stroke="#0d1117" stroke-width="1.2"><title>蜉～かげろう～蝣（蜉） / valence=0.70（n=8）</title><desc>蜉～かげろう～蝣（蜉） / valence=0.70（n=8）</desc></circle>
+<circle class="tip-target" cx="285.1" cy="221.5" r="3.8" fill="#4cc9f0" stroke="#0d1117" stroke-width="1.2"><title>絵～エマダラ～斑（絵） / valence=0.52（n=11）</title><desc>絵～エマダラ～斑（絵） / valence=0.52（n=11）</desc></circle>
+<circle class="tip-target" cx="353.9" cy="167.3" r="3.8" fill="#4cc9f0" stroke="#0d1117" stroke-width="1.2"><title>麝～ジャコウ～香（麝） / valence=0.67（n=10）</title><desc>麝～ジャコウ～香（麝） / valence=0.67（n=10）</desc></circle>
+<circle class="tip-target" cx="469.6" cy="190.6" r="3.8" fill="#4cc9f0" stroke="#0d1117" stroke-width="1.2"><title>翔～カケラ～裸（翔） / valence=0.60（n=10）</title><desc>翔～カケラ～裸（翔） / valence=0.60（n=10）</desc></circle>
+<circle class="tip-target" cx="636.6" cy="201.2" r="3.8" fill="#4cc9f0" stroke="#0d1117" stroke-width="1.2"><title>楽～ヘブン～園（楽） / valence=0.57（n=10）</title><desc>楽～ヘブン～園（楽） / valence=0.57（n=10）</desc></circle>
+<circle class="tip-target" cx="732.2" cy="176.4" r="3.8" fill="#4cc9f0" stroke="#0d1117" stroke-width="1.2"><title>glitter（g） / valence=0.64（n=3）</title><desc>glitter（g） / valence=0.64（n=3）</desc></circle>
+<circle class="tip-target" cx="764.5" cy="156.3" r="3.8" fill="#4cc9f0" stroke="#0d1117" stroke-width="1.2"><title>誘～New Temptation～惑（誘） / valence=0.69（n=6）</title><desc>誘～New Temptation～惑（誘） / valence=0.69（n=6）</desc></circle>
+<circle class="tip-target" cx="835.0" cy="209.3" r="3.8" fill="#4cc9f0" stroke="#0d1117" stroke-width="1.2"><title>Sparks Monkey（SM） / valence=0.55（n=3）</title><desc>Sparks Monkey（SM） / valence=0.55（n=3）</desc></circle>
+<polyline points="65.0,353.2 159.6,325.3 221.8,301.0 285.1,290.5 353.9,302.3 469.6,318.8 636.6,345.0 732.2,349.2 764.5,322.4 835.0,301.7" fill="none" stroke="#ffd166" stroke-width="2.5"/>
+<circle class="tip-target" cx="65.0" cy="353.2" r="3.8" fill="#ffd166" stroke="#0d1117" stroke-width="1.2"><title>眩~めまい~暈（眩） / melodicness=0.16（n=9）</title><desc>眩~めまい~暈（眩） / melodicness=0.16（n=9）</desc></circle>
+<circle class="tip-target" cx="159.6" cy="325.3" r="3.8" fill="#ffd166" stroke="#0d1117" stroke-width="1.2"><title>眩めく廃人（廃） / melodicness=0.23（n=5）</title><desc>眩めく廃人（廃） / melodicness=0.23（n=5）</desc></circle>
+<circle class="tip-target" cx="221.8" cy="301.0" r="3.8" fill="#ffd166" stroke="#0d1117" stroke-width="1.2"><title>蜉～かげろう～蝣（蜉） / melodicness=0.30（n=8）</title><desc>蜉～かげろう～蝣（蜉） / melodicness=0.30（n=8）</desc></circle>
+<circle class="tip-target" cx="285.1" cy="290.5" r="3.8" fill="#ffd166" stroke="#0d1117" stroke-width="1.2"><title>絵～エマダラ～斑（絵） / melodicness=0.33（n=11）</title><desc>絵～エマダラ～斑（絵） / melodicness=0.33（n=11）</desc></circle>
+<circle class="tip-target" cx="353.9" cy="302.3" r="3.8" fill="#ffd166" stroke="#0d1117" stroke-width="1.2"><title>麝～ジャコウ～香（麝） / melodicness=0.29（n=10）</title><desc>麝～ジャコウ～香（麝） / melodicness=0.29（n=10）</desc></circle>
+<circle class="tip-target" cx="469.6" cy="318.8" r="3.8" fill="#ffd166" stroke="#0d1117" stroke-width="1.2"><title>翔～カケラ～裸（翔） / melodicness=0.25（n=10）</title><desc>翔～カケラ～裸（翔） / melodicness=0.25（n=10）</desc></circle>
+<circle class="tip-target" cx="636.6" cy="345.0" r="3.8" fill="#ffd166" stroke="#0d1117" stroke-width="1.2"><title>楽～ヘブン～園（楽） / melodicness=0.18（n=10）</title><desc>楽～ヘブン～園（楽） / melodicness=0.18（n=10）</desc></circle>
+<circle class="tip-target" cx="732.2" cy="349.2" r="3.8" fill="#ffd166" stroke="#0d1117" stroke-width="1.2"><title>glitter（g） / melodicness=0.17（n=3）</title><desc>glitter（g） / melodicness=0.17（n=3）</desc></circle>
+<circle class="tip-target" cx="764.5" cy="322.4" r="3.8" fill="#ffd166" stroke="#0d1117" stroke-width="1.2"><title>誘～New Temptation～惑（誘） / melodicness=0.24（n=6）</title><desc>誘～New Temptation～惑（誘） / melodicness=0.24（n=6）</desc></circle>
+<circle class="tip-target" cx="835.0" cy="301.7" r="3.8" fill="#ffd166" stroke="#0d1117" stroke-width="1.2"><title>Sparks Monkey（SM） / melodicness=0.30（n=3）</title><desc>Sparks Monkey（SM） / melodicness=0.30（n=3）</desc></circle>
+<polyline points="65.0,229.9 159.6,206.3 221.8,203.8 285.1,209.2 353.9,199.0 469.6,190.6 636.6,250.5 732.2,312.7 764.5,288.9 835.0,256.7" fill="none" stroke="#c77dff" stroke-width="2.5"/>
+<circle class="tip-target" cx="65.0" cy="229.9" r="3.8" fill="#c77dff" stroke="#0d1117" stroke-width="1.2"><title>眩~めまい~暈（眩） / acousticness=0.49（n=9）</title><desc>眩~めまい~暈（眩） / acousticness=0.49（n=9）</desc></circle>
+<circle class="tip-target" cx="159.6" cy="206.3" r="3.8" fill="#c77dff" stroke="#0d1117" stroke-width="1.2"><title>眩めく廃人（廃） / acousticness=0.56（n=5）</title><desc>眩めく廃人（廃） / acousticness=0.56（n=5）</desc></circle>
+<circle class="tip-target" cx="221.8" cy="203.8" r="3.8" fill="#c77dff" stroke="#0d1117" stroke-width="1.2"><title>蜉～かげろう～蝣（蜉） / acousticness=0.56（n=8）</title><desc>蜉～かげろう～蝣（蜉） / acousticness=0.56（n=8）</desc></circle>
+<circle class="tip-target" cx="285.1" cy="209.2" r="3.8" fill="#c77dff" stroke="#0d1117" stroke-width="1.2"><title>絵～エマダラ～斑（絵） / acousticness=0.55（n=11）</title><desc>絵～エマダラ～斑（絵） / acousticness=0.55（n=11）</desc></circle>
+<circle class="tip-target" cx="353.9" cy="199.0" r="3.8" fill="#c77dff" stroke="#0d1117" stroke-width="1.2"><title>麝～ジャコウ～香（麝） / acousticness=0.58（n=10）</title><desc>麝～ジャコウ～香（麝） / acousticness=0.58（n=10）</desc></circle>
+<circle class="tip-target" cx="469.6" cy="190.6" r="3.8" fill="#c77dff" stroke="#0d1117" stroke-width="1.2"><title>翔～カケラ～裸（翔） / acousticness=0.60（n=10）</title><desc>翔～カケラ～裸（翔） / acousticness=0.60（n=10）</desc></circle>
+<circle class="tip-target" cx="636.6" cy="250.5" r="3.8" fill="#c77dff" stroke="#0d1117" stroke-width="1.2"><title>楽～ヘブン～園（楽） / acousticness=0.44（n=10）</title><desc>楽～ヘブン～園（楽） / acousticness=0.44（n=10）</desc></circle>
+<circle class="tip-target" cx="732.2" cy="312.7" r="3.8" fill="#c77dff" stroke="#0d1117" stroke-width="1.2"><title>glitter（g） / acousticness=0.27（n=3）</title><desc>glitter（g） / acousticness=0.27（n=3）</desc></circle>
+<circle class="tip-target" cx="764.5" cy="288.9" r="3.8" fill="#c77dff" stroke="#0d1117" stroke-width="1.2"><title>誘～New Temptation～惑（誘） / acousticness=0.33（n=6）</title><desc>誘～New Temptation～惑（誘） / acousticness=0.33（n=6）</desc></circle>
+<circle class="tip-target" cx="835.0" cy="256.7" r="3.8" fill="#c77dff" stroke="#0d1117" stroke-width="1.2"><title>Sparks Monkey（SM） / acousticness=0.42（n=3）</title><desc>Sparks Monkey（SM） / acousticness=0.42（n=3）</desc></circle>
+<polyline points="65.0,154.1 159.6,185.2 221.8,190.1 285.1,237.5 353.9,189.2 469.6,208.9 636.6,224.6 732.2,142.3 764.5,181.3 835.0,175.2" fill="none" stroke="#06d6a0" stroke-width="2.5"/>
+<circle class="tip-target" cx="65.0" cy="154.1" r="3.8" fill="#06d6a0" stroke="#0d1117" stroke-width="1.2"><title>眩~めまい~暈（眩） / danceability=0.70（n=9）</title><desc>眩~めまい~暈（眩） / danceability=0.70（n=9）</desc></circle>
+<circle class="tip-target" cx="159.6" cy="185.2" r="3.8" fill="#06d6a0" stroke="#0d1117" stroke-width="1.2"><title>眩めく廃人（廃） / danceability=0.62（n=5）</title><desc>眩めく廃人（廃） / danceability=0.62（n=5）</desc></circle>
+<circle class="tip-target" cx="221.8" cy="190.1" r="3.8" fill="#06d6a0" stroke="#0d1117" stroke-width="1.2"><title>蜉～かげろう～蝣（蜉） / danceability=0.60（n=8）</title><desc>蜉～かげろう～蝣（蜉） / danceability=0.60（n=8）</desc></circle>
+<circle class="tip-target" cx="285.1" cy="237.5" r="3.8" fill="#06d6a0" stroke="#0d1117" stroke-width="1.2"><title>絵～エマダラ～斑（絵） / danceability=0.47（n=11）</title><desc>絵～エマダラ～斑（絵） / danceability=0.47（n=11）</desc></circle>
+<circle class="tip-target" cx="353.9" cy="189.2" r="3.8" fill="#06d6a0" stroke="#0d1117" stroke-width="1.2"><title>麝～ジャコウ～香（麝） / danceability=0.60（n=10）</title><desc>麝～ジャコウ～香（麝） / danceability=0.60（n=10）</desc></circle>
+<circle class="tip-target" cx="469.6" cy="208.9" r="3.8" fill="#06d6a0" stroke="#0d1117" stroke-width="1.2"><title>翔～カケラ～裸（翔） / danceability=0.55（n=10）</title><desc>翔～カケラ～裸（翔） / danceability=0.55（n=10）</desc></circle>
+<circle class="tip-target" cx="636.6" cy="224.6" r="3.8" fill="#06d6a0" stroke="#0d1117" stroke-width="1.2"><title>楽～ヘブン～園（楽） / danceability=0.51（n=10）</title><desc>楽～ヘブン～園（楽） / danceability=0.51（n=10）</desc></circle>
+<circle class="tip-target" cx="732.2" cy="142.3" r="3.8" fill="#06d6a0" stroke="#0d1117" stroke-width="1.2"><title>glitter（g） / danceability=0.73（n=3）</title><desc>glitter（g） / danceability=0.73（n=3）</desc></circle>
+<circle class="tip-target" cx="764.5" cy="181.3" r="3.8" fill="#06d6a0" stroke="#0d1117" stroke-width="1.2"><title>誘～New Temptation～惑（誘） / danceability=0.63（n=6）</title><desc>誘～New Temptation～惑（誘） / danceability=0.63（n=6）</desc></circle>
+<circle class="tip-target" cx="835.0" cy="175.2" r="3.8" fill="#06d6a0" stroke="#0d1117" stroke-width="1.2"><title>Sparks Monkey（SM） / danceability=0.64（n=3）</title><desc>Sparks Monkey（SM） / danceability=0.64（n=3）</desc></circle>
+<text x="65.0" y="435" text-anchor="middle" fill="#f0f3f6" font-size="14" font-weight="600">眩</text>
+<text x="65.0" y="452" text-anchor="middle" fill="#c5ced8" font-size="10">95.02</text>
+<text x="159.6" y="435" text-anchor="middle" fill="#f0f3f6" font-size="14" font-weight="600">廃</text>
+<text x="159.6" y="452" text-anchor="middle" fill="#c5ced8" font-size="10">96.02</text>
+<text x="221.8" y="435" text-anchor="middle" fill="#f0f3f6" font-size="14" font-weight="600">蜉</text>
+<text x="221.8" y="452" text-anchor="middle" fill="#c5ced8" font-size="10">96.10</text>
+<text x="285.1" y="435" text-anchor="middle" fill="#f0f3f6" font-size="14" font-weight="600">絵</text>
+<text x="285.1" y="452" text-anchor="middle" fill="#c5ced8" font-size="10">97.06</text>
+<text x="353.9" y="435" text-anchor="middle" fill="#f0f3f6" font-size="14" font-weight="600">麝</text>
+<text x="353.9" y="452" text-anchor="middle" fill="#c5ced8" font-size="10">98.03</text>
+<text x="469.6" y="435" text-anchor="middle" fill="#f0f3f6" font-size="14" font-weight="600">翔</text>
+<text x="469.6" y="452" text-anchor="middle" fill="#c5ced8" font-size="10">99.06</text>
+<text x="636.6" y="435" text-anchor="middle" fill="#f0f3f6" font-size="14" font-weight="600">楽</text>
+<text x="636.6" y="452" text-anchor="middle" fill="#c5ced8" font-size="10">01.03</text>
+<text x="732.2" y="435" text-anchor="middle" fill="#f0f3f6" font-size="14" font-weight="600">g</text>
+<text x="732.2" y="452" text-anchor="middle" fill="#c5ced8" font-size="10">02.03</text>
+<text x="764.5" y="435" text-anchor="middle" fill="#f0f3f6" font-size="14" font-weight="600">誘</text>
+<text x="764.5" y="452" text-anchor="middle" fill="#c5ced8" font-size="10">02.07</text>
+<text x="835.0" y="435" text-anchor="middle" fill="#f0f3f6" font-size="14" font-weight="600">SM</text>
+<text x="835.0" y="452" text-anchor="middle" fill="#c5ced8" font-size="10">03.04</text>
+
+<text transform="translate(18,230) rotate(-90)" text-anchor="middle" fill="#d0d7de" font-size="13">Shazamの数値（0〜1）</text>
+<g transform="translate(55,470)">
+<line x1="0" y1="0" x2="18" y2="0" stroke="#ff6b6b" stroke-width="3"/><text x="23" y="4" fill="#e6edf3" font-size="11">energy</text>
+<line x1="95" y1="0" x2="113" y2="0" stroke="#4cc9f0" stroke-width="3"/><text x="118" y="4" fill="#e6edf3" font-size="11">valence</text>
+<line x1="190" y1="0" x2="208" y2="0" stroke="#ffd166" stroke-width="3"/><text x="213" y="4" fill="#e6edf3" font-size="11">melodicness</text>
+<line x1="315" y1="0" x2="333" y2="0" stroke="#c77dff" stroke-width="3"/><text x="338" y="4" fill="#e6edf3" font-size="11">acousticness</text>
+<line x1="440" y1="0" x2="458" y2="0" stroke="#06d6a0" stroke-width="3"/><text x="463" y="4" fill="#e6edf3" font-size="11">danceability</text>
+</g></svg>
+<figcaption><b>図2　アルバム発売日ごとの5項目のShazam数値の推移。</b>横軸は実際の日付の間隔です。</figcaption>
+</br>
+<p>一方、水色の<strong>valence</strong>（曲調の明るさ）は、初期の『眩~めまい~暈』が<strong>0.81</strong>で最も高い値でした。
+  valenceをそのまま作品全体の「明るさ」や「ダークさ」と同一視することはできないと思っていますが、少なくとも音響特徴量の上では、
+  Shazamの数字ではダークというわけでもないらしいのですよ。しかもmelodicnessも一番低いんです。
+  当初のコンセプトとしてakiさんが「メロディアス」と言っていたのに、機械的な数字ではそうではないらしい。akiさんのかっこいいシャウトが多いからかな？
+  私は『眩~めまい~暈』はダークな印象の強い作品だと思っているのですが、
+  今回の数値では最も明るい側に位置して、melodicnessも低い位置にいましたよ、akiさん。意外じゃないですか？
+  では、Laputaの言うダークとメロディアスってなんだったのか？　この記事の下の方で考えてみることにしたいと思います。</p>
+<p>注目したいのは、紫色で示した<strong>acousticness</strong>の変化です。
+  初期から1999年頃までは比較的高い水準にありますが、日本クラウン期に入った後の作品では低下し、特に『glitter』は対象作品中で最も低い<strong>0.27</strong>となっています。
+  これは、後期になるにつれてアコースティックな音の特徴が相対的に弱まった可能性を示す数値です。
+  実際に聴いたときに感じられる、コンピューターを使った音や打ち込みの比重が増えていったという印象とも整合するように見えます。
+  acousticnessは楽器編成や打ち込みの有無を直接測定した値ではないため、この数値だけで制作手法を断定することはできないと思います。
+  緑色の<strong>danceability</strong>では、『glitter』が<strong>0.73</strong>と10作品中で最も高くなっています。
+  acousticnessが最も低いことと合わせると、『glitter』は今回の指標上、アコースティックな性格が弱く、
+  リズムの乗りやすさが強い作品として表れていると思います。</p>
+
+<h2>LaputaとLa'cryma ChristiのShazamの数値を比べてみる</h2>
+<h3>比較の条件</h3>
+<p>La'cryma Christiを比較対象に選んだのは、同じ時期に上京して活動し、Laputaがインタビューで仲の良いバンドとして挙げていたためです<sup><a href="#ref2">[2]</a></sup>。
+  さらに『Break Out BAND BIBLE』には、akiとKouichiがTAKA、SHUSEと飲み会をしている様子が掲載されています。
+  誌面ではakiが「キャンプに行こうよ」と何度か誘う場面もあり、メンバー同士の親しい交流がうかがえるんですが…少年みたいで可愛いささえ感じます＾＾。<sup><a href="#ref3">[3]</a></sup>
+  こうした当時の接点も、La'cryma Christiを比較対象に選んだ理由のひとつです。</p>
+<p>対象にしたLa'cryma Christiの作品は、Shazamの中で確認できるLaputaの作品と同時期の1996〜2004年に発表されたアルバム作品にしました。
+  なので、La'cryma Christiがこれまでに発表した全曲・全アルバムを網羅したものではありません。
+  今回のShazamデータに含まれる作品のうち、シングルを除いた6作品（ミニアルバムを含む）を集計しました。</p>
+<div class="table-scroll"><table><thead><tr><th>La'cryma Christiの対象作品</th><th class="n">収録曲</th><th class="n">数値あり</th></tr></thead><tbody><tr><td>Dwellers of a Sandcastle - EP</td><td class="n">5</td><td class="n">5</td></tr><tr><td>Sculpture of Time</td><td class="n">10</td><td class="n">10</td></tr><tr><td>Lhasa</td><td class="n">10</td><td class="n">10</td></tr><tr><td>Magic Theatre</td><td class="n">12</td><td class="n">12</td></tr><tr><td>&amp;.U</td><td class="n">11</td><td class="n">11</td></tr><tr><td>Deep Space Syndicate</td><td class="n">12</td><td class="n">11</td></tr></tbody></table></div>
+<p>比較ではLaputaもシングルとカップリング集を除き、アルバム・ミニアルバムの曲を使っています。数値がそろった曲はLaputaが<strong>76曲</strong>、La'cryma Christiが<strong>59曲</strong>です。</p>
+
+
+<h3>5つの数値を比べる</h3>
+<p>グラフの色はLaputaを赤、La'cryma Christiを空色にしています。</p>
+<svg id="radar-bands" class="chart radar" viewBox="0 0 760 510" role="img" xmlns="http://www.w3.org/2000/svg">
+<polygon points="380.0,237.0 416.1,263.3 402.3,305.7 357.7,305.7 343.9,263.3" class="ring"/>
+<text x="385" y="234.0" class="tick">0.2</text>
+<polygon points="380.0,199.0 452.3,251.5 424.7,336.5 335.3,336.5 307.7,251.5" class="ring"/>
+<text x="385" y="196.0" class="tick">0.4</text>
+<polygon points="380.0,161.0 488.4,239.8 447.0,367.2 313.0,367.2 271.6,239.8" class="ring"/>
+<text x="385" y="158.0" class="tick">0.6</text>
+<polygon points="380.0,123.0 524.6,228.0 469.3,398.0 290.7,398.0 235.4,228.0" class="ring"/>
+<text x="385" y="120.0" class="tick">0.8</text>
+<polygon points="380.0,85.0 560.7,216.3 491.7,428.7 268.3,428.7 199.3,216.3" class="ring"/>
+<text x="385" y="82.0" class="tick">1.0</text>
+<line x1="380" y1="275" x2="380.0" y2="85.0" class="spoke"/>
+<line x1="380" y1="275" x2="560.7" y2="216.3" class="spoke"/>
+<line x1="380" y1="275" x2="491.7" y2="428.7" class="spoke"/>
+<line x1="380" y1="275" x2="268.3" y2="428.7" class="spoke"/>
+<line x1="380" y1="275" x2="199.3" y2="216.3" class="spoke"/>
+<text x="380.0" y="41.0" text-anchor="middle" class="axname">energy</text>
+<text x="380.0" y="58.0" text-anchor="middle" class="axsub">ハード寄り（高いほど）</text>
+<text x="613.0" y="202.7" text-anchor="start" class="axname">melodicness</text>
+<text x="613.0" y="219.7" text-anchor="start" class="axsub">メロディアス寄り（高いほど）</text>
+<text x="524.0" y="464.3" text-anchor="start" class="axname">acousticness</text>
+<text x="524.0" y="481.3" text-anchor="start" class="axsub">アコースティック度</text>
+<text x="236.0" y="464.3" text-anchor="end" class="axname">danceability</text>
+<text x="236.0" y="481.3" text-anchor="end" class="axsub">ノリやすさ</text>
+<text x="147.0" y="202.7" text-anchor="end" class="axname">valence</text>
+<text x="147.0" y="219.7" text-anchor="end" class="axsub">明るさ（低いほどダーク寄り）</text>
+<g class="series hover-series" data-key="lap" style="--c:#D00000">
+<polygon points="380.0,106.8 424.6,260.5 436.2,352.4 315.1,364.3 265.0,237.6" class="poly" fill-opacity="0.08" stroke-width="2"><title>Laputa</title></polygon>
+<circle cx="380.0" cy="106.8" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / energy = 0.89"><title>Laputa / energy = 0.89</title></circle>
+<circle cx="424.6" cy="260.5" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / melodicness = 0.25"><title>Laputa / melodicness = 0.25</title></circle>
+<circle cx="436.2" cy="352.4" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / acousticness = 0.50"><title>Laputa / acousticness = 0.50</title></circle>
+<circle cx="315.1" cy="364.3" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / danceability = 0.58"><title>Laputa / danceability = 0.58</title></circle>
+<circle cx="265.0" cy="237.6" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / valence = 0.64"><title>Laputa / valence = 0.64</title></circle>
+</g>
+<g class="series hover-series" data-key="lc" style="--c:#78bce8">
+<polygon points="380.0,128.7 460.5,248.8 452.1,374.2 319.7,358.0 255.4,234.5" class="poly" fill-opacity="0.08" stroke-width="2"><title>La&#x27;cryma Christi</title></polygon>
+<circle cx="380.0" cy="128.7" r="4" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi / energy = 0.77"><title>La&#x27;cryma Christi / energy = 0.77</title></circle>
+<circle cx="460.5" cy="248.8" r="4" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi / melodicness = 0.45"><title>La&#x27;cryma Christi / melodicness = 0.45</title></circle>
+<circle cx="452.1" cy="374.2" r="4" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi / acousticness = 0.65"><title>La&#x27;cryma Christi / acousticness = 0.65</title></circle>
+<circle cx="319.7" cy="358.0" r="4" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi / danceability = 0.54"><title>La&#x27;cryma Christi / danceability = 0.54</title></circle>
+<circle cx="255.4" cy="234.5" r="4" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi / valence = 0.69"><title>La&#x27;cryma Christi / valence = 0.69</title></circle>
+</g>
+</svg>
+<figcaption><b>図3　LaputaとLa'cryma Christiの平均値。</b>各バンドの対象作品から、数値がそろった曲を集めて単純平均しています。</figcaption>
+<div class="table-scroll"><table><thead><tr><th>項目</th><th>Laputa（n=76）</th><th>La'cryma Christi（n=59）</th></tr></thead><tbody><tr><td>energy</td><td class="n">0.885</td><td class="n">0.770</td></tr><tr><td>melodicness</td><td class="n">0.247</td><td class="n">0.446</td></tr><tr><td>acousticness</td><td class="n">0.503</td><td class="n">0.646</td></tr><tr><td>danceability</td><td class="n">0.581</td><td class="n">0.540</td></tr><tr><td>valence</td><td class="n">0.637</td><td class="n">0.690</td></tr></tbody></table></div>
+<p>今回のデータでは、Laputaはenergyが高く、acousticnessとmelodicnessが低めでした。La'cryma Christiの方がShazamの数値上はメロディアスという結果になりました。
+  La'cryma Christiの曲を今回改めて聞いてみたんですが（※浮気ではない）、メロディーいい曲多いですよね。明るい曲は元気でます。TAKAさんも歌上手いし、LEVINさんむちゃ可愛くないですか？　HIROさんを今年MORRIEさんのライブで拝見したのですが、今も美貌を保っていらっしゃいましたよ（余談、笑）。
+  valence（曲調の明るさ）0はLa'cryma Christiよりやや低く出ています。一方、danceabilityの差は比較的小さくなっていました。</p>
+
+<h3>「ハードでダーク」な曲はどこにある？</h3>
+<p>LaputaとLa'cryma Christiの曲ごとのenergyとvalenceを散布図にしました。ここでは便宜上、私みょんの独断と偏見になりますが、energyが0.9以上、valenceが0.5未満の範囲を「ハード×ダークの目安」としてみました。
+  この条件に入るLaputaの曲は、<strong>「Treat your Fuck」</strong>（『Sparks Monkey』）、<strong>「Blast-Off Time」</strong>（『楽～ヘブン～園』）、<strong>「MARK MARS」</strong>（『絵～エマダラ～斑』）の3曲でした。「奈落の底」「ALKALOID」と「Starting Paranoia」はもうちょいでしたよ。
+
+  これは今回のデータと設定した閾値による抽出であり、楽曲の性格を確定する分類ではないんですが、思ってたのと違うのか、合っているのか？　
+  Laputaの曲については、私としては自分の予想と半分くらいあっているのかなと思いました。点にマウスを重ねると、<strong>バンド名・曲名・収録作品・数値</strong>が表示されます。</p>
+<p class="note-text">※各点にマウスポインターを重ねると曲名・収録作品・数値が表示されます。ツールチップ機能はPCでの閲覧を推奨します（スマートフォンでは表示されない場合があります）。</p>
+<svg id="scatter" class="chart" viewBox="0 0 780 580" role="img" xmlns="http://www.w3.org/2000/svg">
+<rect x="64" y="26.0" width="343.0" height="48.4" class="zone"/>
+<text x="399.0" y="18" text-anchor="end" class="zonelabel">ハード×ダークの目安領域</text>
+<line x1="64" y1="510.0" x2="750" y2="510.0" class="grid"/>
+<text x="56" y="514.0" text-anchor="end" class="tick">0.0</text>
+<line x1="64.0" y1="26" x2="64.0" y2="510" class="grid"/>
+<text x="64.0" y="530" text-anchor="middle" class="tick">0.0</text>
+<line x1="64" y1="413.2" x2="750" y2="413.2" class="grid"/>
+<text x="56" y="417.2" text-anchor="end" class="tick">0.2</text>
+<line x1="201.2" y1="26" x2="201.2" y2="510" class="grid"/>
+<text x="201.2" y="530" text-anchor="middle" class="tick">0.2</text>
+<line x1="64" y1="316.4" x2="750" y2="316.4" class="grid"/>
+<text x="56" y="320.4" text-anchor="end" class="tick">0.4</text>
+<line x1="338.4" y1="26" x2="338.4" y2="510" class="grid"/>
+<text x="338.4" y="530" text-anchor="middle" class="tick">0.4</text>
+<line x1="64" y1="219.6" x2="750" y2="219.6" class="grid"/>
+<text x="56" y="223.6" text-anchor="end" class="tick">0.6</text>
+<line x1="475.6" y1="26" x2="475.6" y2="510" class="grid"/>
+<text x="475.6" y="530" text-anchor="middle" class="tick">0.6</text>
+<line x1="64" y1="122.8" x2="750" y2="122.8" class="grid"/>
+<text x="56" y="126.8" text-anchor="end" class="tick">0.8</text>
+<line x1="612.8" y1="26" x2="612.8" y2="510" class="grid"/>
+<text x="612.8" y="530" text-anchor="middle" class="tick">0.8</text>
+<line x1="64" y1="26.0" x2="750" y2="26.0" class="grid"/>
+<text x="56" y="30.0" text-anchor="end" class="tick">1.0</text>
+<line x1="750.0" y1="26" x2="750.0" y2="510" class="grid"/>
+<text x="750.0" y="530" text-anchor="middle" class="tick">1.0</text>
+<g class="scatter-series" style="--c:#D00000">
+<circle cx="208.06" cy="142.16" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜OΦΦ｜Material Pleasures - EP｜energy 0.76 / valence 0.21" fill="#ff4d5a"><title>Laputa｜OΦΦ｜Material Pleasures - EP｜energy 0.76 / valence 0.21</title></circle>
+<circle cx="599.08" cy="50.20" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Real world｜Sparks Monkey - EP｜energy 0.95 / valence 0.78" fill="#ff4d5a"><title>Laputa｜Real world｜Sparks Monkey - EP｜energy 0.95 / valence 0.78</title></circle>
+<circle cx="242.36" cy="69.56" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Treat your Fuck｜Sparks Monkey - EP｜energy 0.91 / valence 0.26" fill="#ff4d5a"><title>Laputa｜Treat your Fuck｜Sparks Monkey - EP｜energy 0.91 / valence 0.26</title></circle>
+<circle cx="482.46" cy="55.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Freedom｜Sparks Monkey - EP｜energy 0.94 / valence 0.61" fill="#ff4d5a"><title>Laputa｜Freedom｜Sparks Monkey - EP｜energy 0.94 / valence 0.61</title></circle>
+<circle cx="482.46" cy="35.68" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜POPular UPrising｜glitter - EP｜energy 0.98 / valence 0.61" fill="#ff4d5a"><title>Laputa｜POPular UPrising｜glitter - EP｜energy 0.98 / valence 0.61</title></circle>
+<circle cx="557.92" cy="69.56" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜FACE｜glitter - EP｜energy 0.91 / valence 0.72" fill="#ff4d5a"><title>Laputa｜FACE｜glitter - EP｜energy 0.91 / valence 0.72</title></circle>
+<circle cx="468.74" cy="26.00" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜1234&gt;&gt;&gt;｜glitter - EP｜energy 1.00 / valence 0.59" fill="#ff4d5a"><title>Laputa｜1234&gt;&gt;&gt;｜glitter - EP｜energy 1.00 / valence 0.59</title></circle>
+<circle cx="523.62" cy="59.88" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜泥~IN BOG…IN WORST~｜「眩めく廃人」 - EP｜energy 0.93 / valence 0.67" fill="#ff4d5a"><title>Laputa｜泥~IN BOG…IN WORST~｜「眩めく廃人」 - EP｜energy 0.93 / valence 0.67</title></circle>
+<circle cx="592.22" cy="26.00" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Insatiable｜「眩めく廃人」 - EP｜energy 1.00 / valence 0.77" fill="#ff4d5a"><title>Laputa｜Insatiable｜「眩めく廃人」 - EP｜energy 1.00 / valence 0.77</title></circle>
+<circle cx="592.22" cy="35.68" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜An Eternity｜「眩めく廃人」 - EP｜energy 0.98 / valence 0.77" fill="#ff4d5a"><title>Laputa｜An Eternity｜「眩めく廃人」 - EP｜energy 0.98 / valence 0.77</title></circle>
+<circle cx="640.24" cy="88.92" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Vertigo｜「眩めく廃人」 - EP｜energy 0.87 / valence 0.84" fill="#ff4d5a"><title>Laputa｜Vertigo｜「眩めく廃人」 - EP｜energy 0.87 / valence 0.84</title></circle>
+<circle cx="352.12" cy="103.44" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜奈落の底｜「眩めく廃人」 - EP｜energy 0.84 / valence 0.42" fill="#ff4d5a"><title>Laputa｜奈落の底｜「眩めく廃人」 - EP｜energy 0.84 / valence 0.42</title></circle>
+<circle cx="516.76" cy="74.40" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Four leaf clover｜かげろう｜energy 0.90 / valence 0.66" fill="#ff4d5a"><title>Laputa｜Four leaf clover｜かげろう｜energy 0.90 / valence 0.66</title></circle>
+<circle cx="626.52" cy="88.92" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Instead of ache｜かげろう｜energy 0.87 / valence 0.82" fill="#ff4d5a"><title>Laputa｜Instead of ache｜かげろう｜energy 0.87 / valence 0.82</title></circle>
+<circle cx="647.10" cy="59.88" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜止まない耳鳴り｜かげろう｜energy 0.93 / valence 0.85" fill="#ff4d5a"><title>Laputa｜止まない耳鳴り｜かげろう｜energy 0.93 / valence 0.85</title></circle>
+<circle cx="496.18" cy="151.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜かげろう｜かげろう｜energy 0.74 / valence 0.63" fill="#ff4d5a"><title>Laputa｜かげろう｜かげろう｜energy 0.74 / valence 0.63</title></circle>
+<circle cx="592.22" cy="45.36" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜硝子の肖像｜かげろう｜energy 0.96 / valence 0.77" fill="#ff4d5a"><title>Laputa｜硝子の肖像｜かげろう｜energy 0.96 / valence 0.77</title></circle>
+<circle cx="427.58" cy="40.52" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Asleep&amp;Awake~不眠と催眠~｜かげろう｜energy 0.97 / valence 0.53" fill="#ff4d5a"><title>Laputa｜Asleep&amp;Awake~不眠と催眠~｜かげろう｜energy 0.97 / valence 0.53</title></circle>
+<circle cx="605.94" cy="35.68" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜針の筵｜かげろう｜energy 0.98 / valence 0.79" fill="#ff4d5a"><title>Laputa｜針の筵｜かげろう｜energy 0.98 / valence 0.79</title></circle>
+<circle cx="455.02" cy="45.36" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Venus｜かげろう｜energy 0.96 / valence 0.57" fill="#ff4d5a"><title>Laputa｜Venus｜かげろう｜energy 0.96 / valence 0.57</title></circle>
+<circle cx="242.36" cy="50.20" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Blast-Off Time｜楽～ヘブン～園｜energy 0.95 / valence 0.26" fill="#ff4d5a"><title>Laputa｜Blast-Off Time｜楽～ヘブン～園｜energy 0.95 / valence 0.26</title></circle>
+<circle cx="413.86" cy="45.36" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Programized Heaven｜楽～ヘブン～園｜energy 0.96 / valence 0.51" fill="#ff4d5a"><title>Laputa｜Programized Heaven｜楽～ヘブン～園｜energy 0.96 / valence 0.51</title></circle>
+<circle cx="578.50" cy="55.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Silent on-looker｜楽～ヘブン～園｜energy 0.94 / valence 0.75" fill="#ff4d5a"><title>Laputa｜Silent on-looker｜楽～ヘブン～園｜energy 0.94 / valence 0.75</title></circle>
+<circle cx="420.72" cy="55.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Devil&#x27;s Waiting｜楽～ヘブン～園｜energy 0.94 / valence 0.52" fill="#ff4d5a"><title>Laputa｜Devil&#x27;s Waiting｜楽～ヘブン～園｜energy 0.94 / valence 0.52</title></circle>
+<circle cx="441.30" cy="88.92" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Sapless Heart｜楽～ヘブン～園｜energy 0.87 / valence 0.55" fill="#ff4d5a"><title>Laputa｜Sapless Heart｜楽～ヘブン～園｜energy 0.87 / valence 0.55</title></circle>
+<circle cx="551.06" cy="55.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Dazzling Sun｜楽～ヘブン～園｜energy 0.94 / valence 0.71" fill="#ff4d5a"><title>Laputa｜Dazzling Sun｜楽～ヘブン～園｜energy 0.94 / valence 0.71</title></circle>
+<circle cx="530.48" cy="137.32" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Shape～in the shape of wing～｜楽～ヘブン～園｜energy 0.77 / valence 0.68" fill="#ff4d5a"><title>Laputa｜Shape～in the shape of wing～｜楽～ヘブン～園｜energy 0.77 / valence 0.68</title></circle>
+<circle cx="448.16" cy="30.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Borderline｜楽～ヘブン～園｜energy 0.99 / valence 0.56" fill="#ff4d5a"><title>Laputa｜Borderline｜楽～ヘブン～園｜energy 0.99 / valence 0.56</title></circle>
+<circle cx="503.04" cy="30.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Blindman&#x27;s Buff｜楽～ヘブン～園｜energy 0.99 / valence 0.64" fill="#ff4d5a"><title>Laputa｜Blindman&#x27;s Buff｜楽～ヘブン～園｜energy 0.99 / valence 0.64</title></circle>
+<circle cx="434.44" cy="26.00" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Black Sheep｜楽～ヘブン～園｜energy 1.00 / valence 0.54" fill="#ff4d5a"><title>Laputa｜Black Sheep｜楽～ヘブン～園｜energy 1.00 / valence 0.54</title></circle>
+<circle cx="688.26" cy="35.68" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Scapegoat｜眩~めまい~暈｜energy 0.98 / valence 0.91" fill="#ff4d5a"><title>Laputa｜Scapegoat｜眩~めまい~暈｜energy 0.98 / valence 0.91</title></circle>
+<circle cx="660.82" cy="74.40" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Vertigo｜眩~めまい~暈｜energy 0.90 / valence 0.87" fill="#ff4d5a"><title>Laputa｜Vertigo｜眩~めまい~暈｜energy 0.90 / valence 0.87</title></circle>
+<circle cx="571.64" cy="35.68" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜too late｜眩~めまい~暈｜energy 0.98 / valence 0.74" fill="#ff4d5a"><title>Laputa｜too late｜眩~めまい~暈｜energy 0.98 / valence 0.74</title></circle>
+<circle cx="626.52" cy="55.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Nervous｜眩~めまい~暈｜energy 0.94 / valence 0.82" fill="#ff4d5a"><title>Laputa｜Nervous｜眩~めまい~暈｜energy 0.94 / valence 0.82</title></circle>
+<circle cx="530.48" cy="64.72" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜罠｜眩~めまい~暈｜energy 0.92 / valence 0.68" fill="#ff4d5a"><title>Laputa｜罠｜眩~めまい~暈｜energy 0.92 / valence 0.68</title></circle>
+<circle cx="612.80" cy="50.20" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜The unforgiven｜眩~めまい~暈｜energy 0.95 / valence 0.80" fill="#ff4d5a"><title>Laputa｜The unforgiven｜眩~めまい~暈｜energy 0.95 / valence 0.80</title></circle>
+<circle cx="633.38" cy="30.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Insatiable｜眩~めまい~暈｜energy 0.99 / valence 0.83" fill="#ff4d5a"><title>Laputa｜Insatiable｜眩~めまい~暈｜energy 0.99 / valence 0.83</title></circle>
+<circle cx="612.80" cy="40.52" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Obsessed Life｜眩~めまい~暈｜energy 0.97 / valence 0.80" fill="#ff4d5a"><title>Laputa｜Obsessed Life｜眩~めまい~暈｜energy 0.97 / valence 0.80</title></circle>
+<circle cx="633.38" cy="103.44" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜falling~｜眩~めまい~暈｜energy 0.84 / valence 0.83" fill="#ff4d5a"><title>Laputa｜falling~｜眩~めまい~暈｜energy 0.84 / valence 0.83</title></circle>
+<circle cx="221.78" cy="79.24" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜ALKALOID｜絵~エマダラ~斑｜energy 0.89 / valence 0.23" fill="#ff4d5a"><title>Laputa｜ALKALOID｜絵~エマダラ~斑｜energy 0.89 / valence 0.23</title></circle>
+<circle cx="619.66" cy="45.36" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜LOWSPIRITED｜絵~エマダラ~斑｜energy 0.96 / valence 0.81" fill="#ff4d5a"><title>Laputa｜LOWSPIRITED｜絵~エマダラ~斑｜energy 0.96 / valence 0.81</title></circle>
+<circle cx="578.50" cy="45.36" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜MONOCHROME｜絵~エマダラ~斑｜energy 0.96 / valence 0.75" fill="#ff4d5a"><title>Laputa｜MONOCHROME｜絵~エマダラ~斑｜energy 0.96 / valence 0.75</title></circle>
+<circle cx="557.92" cy="209.92" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜REINCARNATION MORNING｜絵~エマダラ~斑｜energy 0.62 / valence 0.72" fill="#ff4d5a"><title>Laputa｜REINCARNATION MORNING｜絵~エマダラ~斑｜energy 0.62 / valence 0.72</title></circle>
+<circle cx="125.74" cy="355.12" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜MOVE ON DARKNESS｜絵~エマダラ~斑｜energy 0.32 / valence 0.09" fill="#ff4d5a"><title>Laputa｜MOVE ON DARKNESS｜絵~エマダラ~斑｜energy 0.32 / valence 0.09</title></circle>
+<circle cx="420.72" cy="30.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜B.C.｜絵~エマダラ~斑｜energy 0.99 / valence 0.52" fill="#ff4d5a"><title>Laputa｜B.C.｜絵~エマダラ~斑｜energy 0.99 / valence 0.52</title></circle>
+<circle cx="358.98" cy="26.00" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜MARK MARS｜絵~エマダラ~斑｜energy 1.00 / valence 0.43" fill="#ff4d5a"><title>Laputa｜MARK MARS｜絵~エマダラ~斑｜energy 1.00 / valence 0.43</title></circle>
+<circle cx="297.24" cy="113.12" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜OVER MIND｜絵~エマダラ~斑｜energy 0.82 / valence 0.34" fill="#ff4d5a"><title>Laputa｜OVER MIND｜絵~エマダラ~斑｜energy 0.82 / valence 0.34</title></circle>
+<circle cx="427.58" cy="79.24" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜EVE｜絵~エマダラ~斑｜energy 0.89 / valence 0.53" fill="#ff4d5a"><title>Laputa｜EVE｜絵~エマダラ~斑｜energy 0.89 / valence 0.53</title></circle>
+<circle cx="571.64" cy="84.08" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜STAY｜絵~エマダラ~斑｜energy 0.88 / valence 0.74" fill="#ff4d5a"><title>Laputa｜STAY｜絵~エマダラ~斑｜energy 0.88 / valence 0.74</title></circle>
+<circle cx="420.72" cy="258.32" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜FREESIA｜絵~エマダラ~斑｜energy 0.52 / valence 0.52" fill="#ff4d5a"><title>Laputa｜FREESIA｜絵~エマダラ~斑｜energy 0.52 / valence 0.52</title></circle>
+<circle cx="201.20" cy="297.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Sadness｜翔~カケラ~裸｜energy 0.44 / valence 0.20" fill="#ff4d5a"><title>Laputa｜Sadness｜翔~カケラ~裸｜energy 0.44 / valence 0.20</title></circle>
+<circle cx="489.32" cy="98.60" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Virgin cry｜翔~カケラ~裸｜energy 0.85 / valence 0.62" fill="#ff4d5a"><title>Laputa｜Virgin cry｜翔~カケラ~裸｜energy 0.85 / valence 0.62</title></circle>
+<circle cx="640.24" cy="30.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Jesus｜翔~カケラ~裸｜energy 0.99 / valence 0.84" fill="#ff4d5a"><title>Laputa｜Jesus｜翔~カケラ~裸｜energy 0.99 / valence 0.84</title></circle>
+<circle cx="352.12" cy="79.24" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Starting paranoia｜翔~カケラ~裸｜energy 0.89 / valence 0.42" fill="#ff4d5a"><title>Laputa｜Starting paranoia｜翔~カケラ~裸｜energy 0.89 / valence 0.42</title></circle>
+<circle cx="489.32" cy="55.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Chimes｜翔~カケラ~裸｜energy 0.94 / valence 0.62" fill="#ff4d5a"><title>Laputa｜Chimes｜翔~カケラ~裸｜energy 0.94 / valence 0.62</title></circle>
+<circle cx="496.18" cy="69.56" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Refrain Limit/Drug Habit｜翔~カケラ~裸｜energy 0.91 / valence 0.63" fill="#ff4d5a"><title>Laputa｜Refrain Limit/Drug Habit｜翔~カケラ~裸｜energy 0.91 / valence 0.63</title></circle>
+<circle cx="489.32" cy="74.40" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Breath｜翔~カケラ~裸｜energy 0.90 / valence 0.62" fill="#ff4d5a"><title>Laputa｜Breath｜翔~カケラ~裸｜energy 0.90 / valence 0.62</title></circle>
+<circle cx="619.66" cy="113.12" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Feelin’ the sky｜翔~カケラ~裸｜energy 0.82 / valence 0.81" fill="#ff4d5a"><title>Laputa｜Feelin’ the sky｜翔~カケラ~裸｜energy 0.82 / valence 0.81</title></circle>
+<circle cx="482.46" cy="69.56" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Masquerade｜翔~カケラ~裸｜energy 0.91 / valence 0.61" fill="#ff4d5a"><title>Laputa｜Masquerade｜翔~カケラ~裸｜energy 0.91 / valence 0.61</title></circle>
+<circle cx="503.04" cy="132.48" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜After lovers｜翔~カケラ~裸｜energy 0.78 / valence 0.64" fill="#ff4d5a"><title>Laputa｜After lovers｜翔~カケラ~裸｜energy 0.78 / valence 0.64</title></circle>
+<circle cx="489.32" cy="55.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜New Temptation｜誘～New Temptation～惑｜energy 0.94 / valence 0.62" fill="#ff4d5a"><title>Laputa｜New Temptation｜誘～New Temptation～惑｜energy 0.94 / valence 0.62</title></circle>
+<circle cx="571.64" cy="30.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Everything｜誘～New Temptation～惑｜energy 0.99 / valence 0.74" fill="#ff4d5a"><title>Laputa｜Everything｜誘～New Temptation～惑｜energy 0.99 / valence 0.74</title></circle>
+<circle cx="523.62" cy="30.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Night and Day｜誘～New Temptation～惑｜energy 0.99 / valence 0.67" fill="#ff4d5a"><title>Laputa｜Night and Day｜誘～New Temptation～惑｜energy 0.99 / valence 0.67</title></circle>
+<circle cx="633.38" cy="40.52" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Walk on｜誘～New Temptation～惑｜energy 0.97 / valence 0.83" fill="#ff4d5a"><title>Laputa｜Walk on｜誘～New Temptation～惑｜energy 0.97 / valence 0.83</title></circle>
+<circle cx="578.50" cy="117.96" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Love Song｜誘～New Temptation～惑｜energy 0.81 / valence 0.75" fill="#ff4d5a"><title>Laputa｜Love Song｜誘～New Temptation～惑｜energy 0.81 / valence 0.75</title></circle>
+<circle cx="448.16" cy="132.48" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Kiss in the Clouds｜誘～New Temptation～惑｜energy 0.78 / valence 0.56" fill="#ff4d5a"><title>Laputa｜Kiss in the Clouds｜誘～New Temptation～惑｜energy 0.78 / valence 0.56</title></circle>
+<circle cx="310.96" cy="147.00" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜麝香~Jakou(musk)~｜麝~ジヤコウ~香｜energy 0.75 / valence 0.36" fill="#ff4d5a"><title>Laputa｜麝香~Jakou(musk)~｜麝~ジヤコウ~香｜energy 0.75 / valence 0.36</title></circle>
+<circle cx="468.74" cy="26.00" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜ケミカルリアクション~Chemical Reaction~｜麝~ジヤコウ~香｜energy 1.00 / valence 0.59" fill="#ff4d5a"><title>Laputa｜ケミカルリアクション~Chemical Reaction~｜麝~ジヤコウ~香｜energy 1.00 / valence 0.59</title></circle>
+<circle cx="653.96" cy="40.52" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜ロゼ~rose~｜麝~ジヤコウ~香｜energy 0.97 / valence 0.86" fill="#ff4d5a"><title>Laputa｜ロゼ~rose~｜麝~ジヤコウ~香｜energy 0.97 / valence 0.86</title></circle>
+<circle cx="612.80" cy="40.52" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜揺れながら・・・~Swing Sway Away~｜麝~ジヤコウ~香｜energy 0.97 / valence 0.80" fill="#ff4d5a"><title>Laputa｜揺れながら・・・~Swing Sway Away~｜麝~ジヤコウ~香｜energy 0.97 / valence 0.80</title></circle>
+<circle cx="338.40" cy="190.56" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜裂かれて二枚~Hallowed Lucifer~｜麝~ジヤコウ~香｜energy 0.66 / valence 0.40" fill="#ff4d5a"><title>Laputa｜裂かれて二枚~Hallowed Lucifer~｜麝~ジヤコウ~香｜energy 0.66 / valence 0.40</title></circle>
+<circle cx="585.36" cy="238.96" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜カナリヤ~Canary~｜麝~ジヤコウ~香｜energy 0.56 / valence 0.76" fill="#ff4d5a"><title>Laputa｜カナリヤ~Canary~｜麝~ジヤコウ~香｜energy 0.56 / valence 0.76</title></circle>
+<circle cx="571.64" cy="137.32" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜ミートアゲイン~meet again~｜麝~ジヤコウ~香｜energy 0.77 / valence 0.74" fill="#ff4d5a"><title>Laputa｜ミートアゲイン~meet again~｜麝~ジヤコウ~香｜energy 0.77 / valence 0.74</title></circle>
+<circle cx="571.64" cy="50.20" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜白昼夢~reality under the sun~｜麝~ジヤコウ~香｜energy 0.95 / valence 0.74" fill="#ff4d5a"><title>Laputa｜白昼夢~reality under the sun~｜麝~ジヤコウ~香｜energy 0.95 / valence 0.74</title></circle>
+<circle cx="605.94" cy="69.56" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜ナイフ~Knife~｜麝~ジヤコウ~香｜energy 0.91 / valence 0.79" fill="#ff4d5a"><title>Laputa｜ナイフ~Knife~｜麝~ジヤコウ~香｜energy 0.91 / valence 0.79</title></circle>
+<circle cx="482.46" cy="127.64" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜クラッシュボウイ~Crash Boy~｜麝~ジヤコウ~香｜energy 0.79 / valence 0.61" fill="#ff4d5a"><title>Laputa｜クラッシュボウイ~Crash Boy~｜麝~ジヤコウ~香｜energy 0.79 / valence 0.61</title></circle>
+</g>
+<g class="scatter-series" style="--c:#78bce8">
+<circle cx="413.86" cy="117.96" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Warm Snow｜Dwellers of a Sandcastle - EP｜energy 0.81 / valence 0.51" fill="#78bce8"><title>La&#x27;cryma Christi｜Warm Snow｜Dwellers of a Sandcastle - EP｜energy 0.81 / valence 0.51</title></circle>
+<circle cx="544.20" cy="209.92" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Forest｜Dwellers of a Sandcastle - EP｜energy 0.62 / valence 0.70" fill="#78bce8"><title>La&#x27;cryma Christi｜Forest｜Dwellers of a Sandcastle - EP｜energy 0.62 / valence 0.70</title></circle>
+<circle cx="551.06" cy="209.92" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜A.S.I.A.｜Dwellers of a Sandcastle - EP｜energy 0.62 / valence 0.71" fill="#78bce8"><title>La&#x27;cryma Christi｜A.S.I.A.｜Dwellers of a Sandcastle - EP｜energy 0.62 / valence 0.71</title></circle>
+<circle cx="564.78" cy="268.00" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜カリブで生まれた月｜Dwellers of a Sandcastle - EP｜energy 0.50 / valence 0.73" fill="#78bce8"><title>La&#x27;cryma Christi｜カリブで生まれた月｜Dwellers of a Sandcastle - EP｜energy 0.50 / valence 0.73</title></circle>
+<circle cx="592.22" cy="127.64" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Poison Rain｜Dwellers of a Sandcastle - EP｜energy 0.79 / valence 0.77" fill="#78bce8"><title>La&#x27;cryma Christi｜Poison Rain｜Dwellers of a Sandcastle - EP｜energy 0.79 / valence 0.77</title></circle>
+<circle cx="537.34" cy="64.72" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Night Flight｜Sculpture of Time｜energy 0.92 / valence 0.69" fill="#78bce8"><title>La&#x27;cryma Christi｜Night Flight｜Sculpture of Time｜energy 0.92 / valence 0.69</title></circle>
+<circle cx="585.36" cy="35.68" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜南国｜Sculpture of Time｜energy 0.98 / valence 0.76" fill="#78bce8"><title>La&#x27;cryma Christi｜南国｜Sculpture of Time｜energy 0.98 / valence 0.76</title></circle>
+<circle cx="729.42" cy="35.68" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Sanskrit Shower｜Sculpture of Time｜energy 0.98 / valence 0.97" fill="#78bce8"><title>La&#x27;cryma Christi｜Sanskrit Shower｜Sculpture of Time｜energy 0.98 / valence 0.97</title></circle>
+<circle cx="585.36" cy="64.72" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Ivory trees｜Sculpture of Time｜energy 0.92 / valence 0.76" fill="#78bce8"><title>La&#x27;cryma Christi｜Ivory trees｜Sculpture of Time｜energy 0.92 / valence 0.76</title></circle>
+<circle cx="516.76" cy="98.60" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Angolmois｜Sculpture of Time｜energy 0.85 / valence 0.66" fill="#78bce8"><title>La&#x27;cryma Christi｜Angolmois｜Sculpture of Time｜energy 0.85 / valence 0.66</title></circle>
+<circle cx="619.66" cy="45.36" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Letters｜Sculpture of Time｜energy 0.96 / valence 0.81" fill="#78bce8"><title>La&#x27;cryma Christi｜Letters｜Sculpture of Time｜energy 0.96 / valence 0.81</title></circle>
+<circle cx="578.50" cy="88.92" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜偏西風｜Sculpture of Time｜energy 0.87 / valence 0.75" fill="#78bce8"><title>La&#x27;cryma Christi｜偏西風｜Sculpture of Time｜energy 0.87 / valence 0.75</title></circle>
+<circle cx="448.16" cy="306.72" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜ねむり薬｜Sculpture of Time｜energy 0.42 / valence 0.56" fill="#78bce8"><title>La&#x27;cryma Christi｜ねむり薬｜Sculpture of Time｜energy 0.42 / valence 0.56</title></circle>
+<circle cx="571.64" cy="45.36" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜THE SCENT｜Sculpture of Time｜energy 0.96 / valence 0.74" fill="#78bce8"><title>La&#x27;cryma Christi｜THE SCENT｜Sculpture of Time｜energy 0.96 / valence 0.74</title></circle>
+<circle cx="578.50" cy="84.08" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Blueberry Rain｜Sculpture of Time｜energy 0.88 / valence 0.75" fill="#78bce8"><title>La&#x27;cryma Christi｜Blueberry Rain｜Sculpture of Time｜energy 0.88 / valence 0.75</title></circle>
+<circle cx="578.50" cy="84.08" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜未来航路 (Album Lhasa Mix)｜Lhasa｜energy 0.88 / valence 0.75" fill="#78bce8"><title>La&#x27;cryma Christi｜未来航路 (Album Lhasa Mix)｜Lhasa｜energy 0.88 / valence 0.75</title></circle>
+<circle cx="674.54" cy="26.00" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜月の瞼｜Lhasa｜energy 1.00 / valence 0.89" fill="#78bce8"><title>La&#x27;cryma Christi｜月の瞼｜Lhasa｜energy 1.00 / valence 0.89</title></circle>
+<circle cx="605.94" cy="108.28" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜With-you (Album Lhasa Mix)｜Lhasa｜energy 0.83 / valence 0.79" fill="#78bce8"><title>La&#x27;cryma Christi｜With-you (Album Lhasa Mix)｜Lhasa｜energy 0.83 / valence 0.79</title></circle>
+<circle cx="523.62" cy="26.00" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜SHY｜Lhasa｜energy 1.00 / valence 0.67" fill="#78bce8"><title>La&#x27;cryma Christi｜SHY｜Lhasa｜energy 1.00 / valence 0.67</title></circle>
+<circle cx="523.62" cy="151.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Lhasa｜Lhasa｜energy 0.74 / valence 0.67" fill="#78bce8"><title>La&#x27;cryma Christi｜Lhasa｜Lhasa｜energy 0.74 / valence 0.67</title></circle>
+<circle cx="475.60" cy="69.56" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Green｜Lhasa｜energy 0.91 / valence 0.60" fill="#78bce8"><title>La&#x27;cryma Christi｜Green｜Lhasa｜energy 0.91 / valence 0.60</title></circle>
+<circle cx="633.38" cy="26.00" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜PSYCHO STALKER｜Lhasa｜energy 1.00 / valence 0.83" fill="#78bce8"><title>La&#x27;cryma Christi｜PSYCHO STALKER｜Lhasa｜energy 1.00 / valence 0.83</title></circle>
+<circle cx="441.30" cy="93.76" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Frozen Spring｜Lhasa｜energy 0.86 / valence 0.55" fill="#78bce8"><title>La&#x27;cryma Christi｜Frozen Spring｜Lhasa｜energy 0.86 / valence 0.55</title></circle>
+<circle cx="427.58" cy="263.16" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜鳥になる日｜Lhasa｜energy 0.51 / valence 0.53" fill="#78bce8"><title>La&#x27;cryma Christi｜鳥になる日｜Lhasa｜energy 0.51 / valence 0.53</title></circle>
+<circle cx="516.76" cy="176.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Zambara｜Lhasa｜energy 0.69 / valence 0.66" fill="#78bce8"><title>La&#x27;cryma Christi｜Zambara｜Lhasa｜energy 0.69 / valence 0.66</title></circle>
+<circle cx="358.98" cy="277.68" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Magic Theatre｜Magic Theatre｜energy 0.48 / valence 0.43" fill="#78bce8"><title>La&#x27;cryma Christi｜Magic Theatre｜Magic Theatre｜energy 0.48 / valence 0.43</title></circle>
+<circle cx="489.32" cy="108.28" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜イスラエル｜Magic Theatre｜energy 0.83 / valence 0.62" fill="#78bce8"><title>La&#x27;cryma Christi｜イスラエル｜Magic Theatre｜energy 0.83 / valence 0.62</title></circle>
+<circle cx="695.12" cy="151.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Cry Sour Grape｜Magic Theatre｜energy 0.74 / valence 0.92" fill="#78bce8"><title>La&#x27;cryma Christi｜Cry Sour Grape｜Magic Theatre｜energy 0.74 / valence 0.92</title></circle>
+<circle cx="585.36" cy="40.52" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜SCORPION GLASS｜Magic Theatre｜energy 0.97 / valence 0.76" fill="#78bce8"><title>La&#x27;cryma Christi｜SCORPION GLASS｜Magic Theatre｜energy 0.97 / valence 0.76</title></circle>
+<circle cx="674.54" cy="64.72" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Blossom｜Magic Theatre｜energy 0.92 / valence 0.89" fill="#78bce8"><title>La&#x27;cryma Christi｜Blossom｜Magic Theatre｜energy 0.92 / valence 0.89</title></circle>
+<circle cx="605.94" cy="209.92" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Sweet Suicide｜Magic Theatre｜energy 0.62 / valence 0.79" fill="#78bce8"><title>La&#x27;cryma Christi｜Sweet Suicide｜Magic Theatre｜energy 0.62 / valence 0.79</title></circle>
+<circle cx="482.46" cy="166.36" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Subconscious Desire｜Magic Theatre｜energy 0.71 / valence 0.61" fill="#78bce8"><title>La&#x27;cryma Christi｜Subconscious Desire｜Magic Theatre｜energy 0.71 / valence 0.61</title></circle>
+<circle cx="578.50" cy="268.00" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜GUM｜Magic Theatre｜energy 0.50 / valence 0.75" fill="#78bce8"><title>La&#x27;cryma Christi｜GUM｜Magic Theatre｜energy 0.50 / valence 0.75</title></circle>
+<circle cx="578.50" cy="88.92" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Lime rain｜Magic Theatre｜energy 0.87 / valence 0.75" fill="#78bce8"><title>La&#x27;cryma Christi｜Lime rain｜Magic Theatre｜energy 0.87 / valence 0.75</title></circle>
+<circle cx="544.20" cy="161.52" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜ファシズム｜Magic Theatre｜energy 0.72 / valence 0.70" fill="#78bce8"><title>La&#x27;cryma Christi｜ファシズム｜Magic Theatre｜energy 0.72 / valence 0.70</title></circle>
+<circle cx="551.06" cy="122.80" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜雪になって消えた二人｜Magic Theatre｜energy 0.80 / valence 0.71" fill="#78bce8"><title>La&#x27;cryma Christi｜雪になって消えた二人｜Magic Theatre｜energy 0.80 / valence 0.71</title></circle>
+<circle cx="201.20" cy="432.56" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Dear Natural｜Magic Theatre｜energy 0.16 / valence 0.20" fill="#78bce8"><title>La&#x27;cryma Christi｜Dear Natural｜Magic Theatre｜energy 0.16 / valence 0.20</title></circle>
+<circle cx="516.76" cy="93.76" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Your Song｜&amp;.U｜energy 0.86 / valence 0.66" fill="#78bce8"><title>La&#x27;cryma Christi｜Your Song｜&amp;.U｜energy 0.86 / valence 0.66</title></circle>
+<circle cx="592.22" cy="74.40" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Sister Mon Amour｜&amp;.U｜energy 0.90 / valence 0.77" fill="#78bce8"><title>La&#x27;cryma Christi｜Sister Mon Amour｜&amp;.U｜energy 0.90 / valence 0.77</title></circle>
+<circle cx="585.36" cy="93.76" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Jounetsu No Kaze｜&amp;.U｜energy 0.86 / valence 0.76" fill="#78bce8"><title>La&#x27;cryma Christi｜Jounetsu No Kaze｜&amp;.U｜energy 0.86 / valence 0.76</title></circle>
+<circle cx="571.64" cy="45.36" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Pride｜&amp;.U｜energy 0.96 / valence 0.74" fill="#78bce8"><title>La&#x27;cryma Christi｜Pride｜&amp;.U｜energy 0.96 / valence 0.74</title></circle>
+<circle cx="626.52" cy="69.56" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Jump!! (&amp;.U Style)｜&amp;.U｜energy 0.91 / valence 0.82" fill="#78bce8"><title>La&#x27;cryma Christi｜Jump!! (&amp;.U Style)｜&amp;.U｜energy 0.91 / valence 0.82</title></circle>
+<circle cx="530.48" cy="108.28" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Ash｜&amp;.U｜energy 0.83 / valence 0.68" fill="#78bce8"><title>La&#x27;cryma Christi｜Ash｜&amp;.U｜energy 0.83 / valence 0.68</title></circle>
+<circle cx="612.80" cy="35.68" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Chameleon｜&amp;.U｜energy 0.98 / valence 0.80" fill="#78bce8"><title>La&#x27;cryma Christi｜Chameleon｜&amp;.U｜energy 0.98 / valence 0.80</title></circle>
+<circle cx="551.06" cy="45.36" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Life｜&amp;.U｜energy 0.96 / valence 0.71" fill="#78bce8"><title>La&#x27;cryma Christi｜Life｜&amp;.U｜energy 0.96 / valence 0.71</title></circle>
+<circle cx="688.26" cy="50.20" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜My Generation｜&amp;.U｜energy 0.95 / valence 0.91" fill="#78bce8"><title>La&#x27;cryma Christi｜My Generation｜&amp;.U｜energy 0.95 / valence 0.91</title></circle>
+<circle cx="290.38" cy="195.40" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Screaming｜&amp;.U｜energy 0.65 / valence 0.33" fill="#78bce8"><title>La&#x27;cryma Christi｜Screaming｜&amp;.U｜energy 0.65 / valence 0.33</title></circle>
+<circle cx="564.78" cy="176.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Heart &amp; Soul｜&amp;.U｜energy 0.69 / valence 0.73" fill="#78bce8"><title>La&#x27;cryma Christi｜Heart &amp; Soul｜&amp;.U｜energy 0.69 / valence 0.73</title></circle>
+<circle cx="214.92" cy="374.48" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Intro｜Deep Space Syndicate｜energy 0.28 / valence 0.22" fill="#78bce8"><title>La&#x27;cryma Christi｜Intro｜Deep Space Syndicate｜energy 0.28 / valence 0.22</title></circle>
+<circle cx="667.68" cy="55.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Mystical Glider (Album Dss Mix)｜Deep Space Syndicate｜energy 0.94 / valence 0.88" fill="#78bce8"><title>La&#x27;cryma Christi｜Mystical Glider (Album Dss Mix)｜Deep Space Syndicate｜energy 0.94 / valence 0.88</title></circle>
+<circle cx="667.68" cy="84.08" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Groove Weapon (Album Dss Mix)｜Deep Space Syndicate｜energy 0.88 / valence 0.88" fill="#78bce8"><title>La&#x27;cryma Christi｜Groove Weapon (Album Dss Mix)｜Deep Space Syndicate｜energy 0.88 / valence 0.88</title></circle>
+<circle cx="489.32" cy="30.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Deep Space Syndicate｜Deep Space Syndicate｜energy 0.99 / valence 0.62" fill="#78bce8"><title>La&#x27;cryma Christi｜Deep Space Syndicate｜Deep Space Syndicate｜energy 0.99 / valence 0.62</title></circle>
+<circle cx="722.56" cy="108.28" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Surrealism｜Deep Space Syndicate｜energy 0.83 / valence 0.96" fill="#78bce8"><title>La&#x27;cryma Christi｜Surrealism｜Deep Space Syndicate｜energy 0.83 / valence 0.96</title></circle>
+<circle cx="413.86" cy="326.08" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Simply Red｜Deep Space Syndicate｜energy 0.38 / valence 0.51" fill="#78bce8"><title>La&#x27;cryma Christi｜Simply Red｜Deep Space Syndicate｜energy 0.38 / valence 0.51</title></circle>
+<circle cx="633.38" cy="45.36" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Raggle-Taggle-Revolver｜Deep Space Syndicate｜energy 0.96 / valence 0.83" fill="#78bce8"><title>La&#x27;cryma Christi｜Raggle-Taggle-Revolver｜Deep Space Syndicate｜energy 0.96 / valence 0.83</title></circle>
+<circle cx="592.22" cy="84.08" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Hirameki｜Deep Space Syndicate｜energy 0.88 / valence 0.77" fill="#78bce8"><title>La&#x27;cryma Christi｜Hirameki｜Deep Space Syndicate｜energy 0.88 / valence 0.77</title></circle>
+<circle cx="290.38" cy="442.24" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Haven｜Deep Space Syndicate｜energy 0.14 / valence 0.33" fill="#78bce8"><title>La&#x27;cryma Christi｜Haven｜Deep Space Syndicate｜energy 0.14 / valence 0.33</title></circle>
+<circle cx="564.78" cy="161.52" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Reverse｜Deep Space Syndicate｜energy 0.72 / valence 0.73" fill="#78bce8"><title>La&#x27;cryma Christi｜Reverse｜Deep Space Syndicate｜energy 0.72 / valence 0.73</title></circle>
+<circle cx="139.46" cy="476.12" r="4.2" class="dot tip-target" tabindex="0" data-tip="La&#x27;cryma Christi｜Outro｜Deep Space Syndicate｜energy 0.07 / valence 0.11" fill="#78bce8"><title>La&#x27;cryma Christi｜Outro｜Deep Space Syndicate｜energy 0.07 / valence 0.11</title></circle>
+</g>
+<text x="407.0" y="558" text-anchor="middle" class="axtitle">valence（低いほどダーク寄り）→ 明るい</text>
+<text transform="translate(18,268.0) rotate(-90)" text-anchor="middle" class="axtitle">energy（高いほどハード寄り）</text>
+</svg>
+<figcaption><b>図5　曲ごとのenergyとvalence。</b>各点が1曲を表します。背景の領域は今回設定した目安で、Shazam公式の判定基準ではありません。</figcaption>
+
+<h2>数字から見えてくること</h2>
+<p>今回の比較では、LaputaのenergyがLa'cryma Christiより高く、音の強さや密度に関係しそうな傾向があるように思われました。
+  一方、valence（曲調の明るさ）の差は大きくなく、Shazamの数字からは、
+  これだけで「Laputaのほうがダーク」と言い切ることはできない結果になるんですが、Shazamのスコアリングの方法が謎ですからね。
+  なんか機械的な方法で音を評価しているんでしょう。歌詞は見ていないと思われますし。</p>
+<p>また、melodicnessはLaputaのほうがむしろ低く出ましたよ。akiさん、私困惑しています（汗）。
+  akiさんの言う「メロディアス」は、旋律そのものや歌い方も含めて、音源を聴きながら考える必要があるって思いました。
+  数字で言ったら相対的にはそうなのかもしれないけど、絶対的にはLaputaはメロディアスな歌のバンドだと思っていますからね！（笑）。
+  結局、「メロディアス」なのか、「ハードでダーク」なのかは、Laputaの歌唱と演奏、演出、聞く人の感覚によるところもあると思いますし。
+  Shazamの機械的あ数値だけでは捉えきれない部分も見えてくるんじゃないでしょうか。
+  </p>
+<p>多分、Laputaの場合、「ハード」はバンドサウンド、「ダーク」は歌詞や世界観、「メロディアス」は旋律とボーカルの表現――このように分けて考えると、
+  akiさんが言っていたハード・ダーク・メロディアスが表現されているんじゃないかなと思いました。長年Laputaを聴いてきた皆さんには、きっとおなじみのことかもしれませんね。
+</p>
+<p class="note-text"><strong>備考：</strong>Shazamの5項目は算出方法が公開されていないため、名前からの推測を含みます。また、取得できなかった曲もあります。今回の結果は、取得できた音源の範囲での比較です。</p>
+
+<h2>参考・データについて</h2>
+<ul>
+<li>Shazamの楽曲ページに掲載された解析値を使用しています。2026年12月18〜19日に取得したデータです。</li>
+</ul>
+<h2>参考文献</h2>
+<ol><li id="ref1">加納一美『Laputa―from the cradle to the grave 1999』FOOL'S MATE extra、1999年10月27日、p.105。</li><li id="ref2">『ROCKiT!』No.28、1997年11月、シンコー・ミュージック、p.111。</li><li id="ref3">シンコー・ミュージック・ムック『Break Out BAND BIBLE』1997年、pp.21–23。</li></ol>
+<nav class="page-nav" aria-label="サイト内ナビゲーション">
+<a href="../home.html">Home</a>
+<a href="../analysis.html">楽曲分析</a>
+</nav>
+<p class="page-view-count">VIEW <span id="page-views">...</span></p>
+</article></main>
+<div id="tipbox" class="tipbox" role="tooltip"></div>
+<script>
+(function(){
+ const tip=document.getElementById('tipbox');
+ function show(el,ev){
+   const t=el.getAttribute('data-tip')||el.querySelector('title')?.textContent||'';
+   if(!t)return; tip.textContent=t; tip.style.display='block';
+   const x=ev&&ev.clientX?ev.clientX+14:el.getBoundingClientRect().left+12;
+   const y=ev&&ev.clientY?ev.clientY+14:el.getBoundingClientRect().top+12;
+   tip.style.left=Math.min(x,window.innerWidth-360)+'px';
+   tip.style.top=Math.min(y,window.innerHeight-90)+'px';
+ }
+ document.querySelectorAll('.tip-target').forEach(el=>{
+   el.addEventListener('mouseenter',e=>show(el,e));
+   el.addEventListener('mousemove',e=>show(el,e));
+   el.addEventListener('mouseleave',()=>tip.style.display='none');
+   el.addEventListener('focus',e=>show(el,e));
+   el.addEventListener('blur',()=>tip.style.display='none');
+ });
+ document.querySelectorAll('[data-radar-legend]').forEach(legend=>{
+   const svg=document.getElementById(legend.dataset.radarLegend);
+   if(!svg)return;
+   legend.querySelectorAll('[data-key]').forEach(btn=>{
+     btn.addEventListener('click',()=>{
+       const key=btn.dataset.key, group=svg.querySelector('.series[data-key="'+key+'"]');
+       const on=btn.getAttribute('aria-pressed')!=='true';
+       btn.setAttribute('aria-pressed',String(on));
+       if(group)group.style.display=on?'':'none';
+     });
+   });
+ });
+ document.querySelectorAll('.hover-series').forEach(g=>{
+   g.addEventListener('mouseenter',()=>{g.parentNode.appendChild(g);g.classList.add('raised');});
+   g.addEventListener('mouseleave',()=>g.classList.remove('raised'));
+ });
+})();
+</script><script src="../js/analytics.js"></script></body></html>
