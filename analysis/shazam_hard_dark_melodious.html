@@ -8,7 +8,7 @@
   --lap:#D00000; --lc:#78BCE8;
   --note:#0969da; --tip:#1a7f37; --important:#8250df; --warning:#9a6700; --caution:#d1242f;
   --label-bg:#fff8c5; --label-border:#d4a72c66; --label-fg:#7d4e00;
-  --zone:#d000000f; --zone-stroke:#d0000066;
+  --zone:#d0000033; --zone-stroke:#d00000cc;
   --m-energy:#bc4c00; --m-valence:#1a7f37; --m-melod:#8250df; --m-acoustic:#6e7781; --m-dance:#9a6700;
   --a1:#6f42c1; --a2:#3b5bdb; --a3:#0f8b8d; --a4:#2f9e44; --a5:#8a9a00; --a6:#e08e00; --a7:#8c6d46;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
@@ -20,7 +20,7 @@
     --border:#3d444d; --border-muted:#3d444db3; --link:#4493f8;
     --note:#4493f8; --tip:#3fb950; --important:#ab7df8; --warning:#d29922; --caution:#f85149;
     --label-bg:#bb800926; --label-border:#bb800966; --label-fg:#e3b341;
-    --zone:#d0000026; --zone-stroke:#ff4d4d80;
+    --zone:#ff334d4d; --zone-stroke:#ff718a;
     --m-energy:#f0883e; --m-valence:#3fb950; --m-melod:#ab7df8; --m-acoustic:#9198a1; --m-dance:#d29922;
     --a1:#a371f7; --a2:#6e8cff; --a3:#39c5bb; --a4:#56d364; --a5:#c4d63a; --a6:#f2b01e; --a7:#c9a77a;
   }
@@ -103,7 +103,7 @@ figcaption b{color:var(--fg);font-weight:600}
 .chart .line{fill:none;stroke:var(--c);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
 .chart .ln .dot{fill:var(--c);stroke:var(--bg);stroke-width:1.6}
 .chart .zone{fill:var(--zone);stroke:var(--zone-stroke);stroke-dasharray:5 4}
-.chart .zonelabel{font-size:12.5px;fill:var(--fg-muted)}
+.chart .zonelabel{font-size:12.5px;fill:var(--caution);font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
 .chart .pt{stroke:var(--bg);stroke-width:1}
 .chart .pt.lap{fill:var(--lap);fill-opacity:.62} .chart .pt.lc{fill:var(--lc);fill-opacity:.8}
 .chart .bar.lap{fill:var(--lap)} .chart .bar.lc{fill:var(--lc)}
@@ -152,9 +152,6 @@ tbody tr:nth-child(2n){background:#161b22}
 .chart .axname,.chart .xl{fill:#f0f3f6;stroke:none;font-weight:700}
 .chart .eralabel{fill:#e6edf3}
 #scatter .axtitle{fill:#e6edf3;stroke:none;font-weight:600}
-#scatter .zone{fill:#7f1d35;fill-opacity:.58;stroke:#ff718a;stroke-width:2.5;stroke-dasharray:6 3}
-#scatter .zonelabel{fill:#ff9aaa;font-weight:700;paint-order:stroke;stroke:#252b33;stroke-width:3px;stroke-linejoin:round}
-@media (max-width:760px){#scatter .zone{fill-opacity:.68;stroke-width:3}#scatter .zonelabel{font-size:14px}}
 .series:hover polygon,.series:focus polygon{stroke-width:2;filter:drop-shadow(0 0 3px #ffffff66)}
 .series{cursor:pointer}
 .legend .chip{background:#21262d;color:#e6edf3;border-color:#46515d}
@@ -420,38 +417,25 @@ h3{padding-bottom:0}
 </g></svg>
 <figcaption><b>図2　アルバム発売日ごとの5項目のShazam数値の推移。</b>横軸は実際の日付の間隔です。</figcaption>
 </br>
-<p>水色の<strong>valence</strong>（曲調の明るさ）は、初期の『眩~めまい~暈』が<strong>0.81</strong>で、10作品の中で最も高い値でした。
- valenceをそのまま作品全体の「明るさ」や「ダークさ」と同一視することはできないと思っていますが、
-  少なくとも音響特徴量の上では、Shazamの数字ではダークというわけでもないらしいのですよ。
-  しかもmelodicnessも一番低いんです。
-  当初のコンセプトとしてakiさんが「メロディアス」と言っていたのに、機械的な数字ではそうではないらしい。
-  akiさんのかっこいいシャウトが多いからかな？ 
-  私は『眩~めまい~暈』はダークな印象の強い作品だと思っているのですが、 今回の数値では最も明るい側に位置して、melodicnessも低い位置にいましたよ、akiさん。意外じゃないですか？ 
-  では、Laputaの言うダークとメロディアスってなんだったのか？　この記事の下の方で考えてみることにしたいと思います。</p>
-<p>今回の「ダーク・ハード・メロディアス」という検証の主題からは少し外れますが、もう一つ注目したいのは、紫色で示した<strong>acousticness</strong>の変化です。
-  初期から1999年頃までは比較的高い水準にありますが、日本クラウン期に入った後の作品では低下し、特に『glitter』は対象作品中で最も低い<strong>0.27</strong>となっています。
-  これは、後期の作品ではアコースティックな音の特徴が相対的に弱まっている可能性を示す数値です。
-  実際に聴いたときに感じられる、後期のコンピューターを使った音や打ち込みの比重が増えていったという印象とも重なるように見えます。
-  ただし、acousticnessは楽器編成や打ち込みの有無を直接測定した値ではないと思われるため、この数値だけで制作手法はわからないですが。
-  緑色の<strong>danceability</strong>では、『glitter』が<strong>0.73</strong>と10作品中で最も高くなっています。
-  acousticnessが最も低く、danceabilityが最も高いという点から、『glitter』は今回の指標上、アコースティックな性格が弱く、リズムの乗りやすさが強い作品として表れていると思います。</p>
+<p>水色のvalence（曲調の明るさ）は、初期の『眩~めまい~暈』が0.81で、10作品の中で最も高い値でした。 valenceをそのまま作品全体の「明るさ」や「ダークさ」と同一視することはできないと思っていますが、 少なくとも音響特徴量の上では、Shazamの数字ではダークというわけでもないらしいのですよ。 しかもmelodicnessも一番低いんです。 当初のコンセプトとしてakiさんが「メロディアス」と言っていたのに、機械的な数字ではそうではないらしい。 akiさんのかっこいいシャウトが多いからかな？ 私は『眩~めまい~暈』はダークな印象の強い作品だと思っているのですが、 今回の数値では最も明るい側に位置して、melodicnessも低い位置にいましたよ、akiさん。意外じゃないですか？ では、Laputaの言うダークとメロディアスってなんだったのか？　この記事の下の方で考えてみることにしたいと思います。</p>
+<p>今回の「ダーク・ハード・メロディアス」という検証の主題からは少し外れますが、もう一つ注目したいのは、紫色で示したacousticnessの変化です。 初期から1999年頃までは比較的高い水準にありますが、日本クラウン期に入った後の作品では低下し、特に『glitter』は対象作品中で最も低い0.27となっています。 これは、後期の作品ではアコースティックな音の特徴が相対的に弱まっている可能性を示す数値です。 実際に聴いたときに感じられる、後期のコンピューターを使った音や打ち込みの比重が増えていったという印象とも重なるように見えます。 ただし、acousticnessは楽器編成や打ち込みの有無を直接測定した値ではないと思われるため、この数値だけで制作手法はわからないですが。 緑色のdanceabilityでは、『glitter』が0.73と10作品中で最も高くなっています。 acousticnessが最も低く、danceabilityが最も高いという点から、『glitter』は今回の指標上、アコースティックな性格が弱く、リズムの乗りやすさが強い作品として表れていると思います。</p>
 
 <h2>LaputaとLa'cryma ChristiのShazamの数値を比べてみる</h2>
 <h3>比較の条件</h3>
 <p>La'cryma Christiを比較対象に選んだのは、同じ時期に上京して活動し、Laputaがインタビューで仲の良いバンドとして挙げていたためです<sup><a href="#ref2">[2]</a></sup>。
   さらに『Break Out BAND BIBLE』には、akiさんとKouichiさんがTAKAさん、SHUSEさんと飲み会をしている様子が掲載されています。
-  誌面ではakiさんが「キャンプに行こうよ」と何度か誘う場面もあり、メンバー同士の親しい交流がうかがえるんですが…少年みたいで可愛いらしささえ感じます＾＾。<sup><a href="#ref3">[3]</a></sup>
+  誌面ではakiさんが「キャンプに行こうよ」と何度か誘う場面もあり、メンバー同士の親しい交流がうかがえるんですが…少年みたいで可愛らしささえ感じます＾＾。<sup><a href="#ref3">[3]</a></sup>
   こうした当時の接点も、La'cryma Christiを比較対象に選んだ理由のひとつです。</p>
 <p>対象にしたLa'cryma Christiの作品は、Shazamの中で確認できるLaputaの作品と同時期の1996〜2004年に発表されたアルバム作品にしました。
   なので、La'cryma Christiがこれまでに発表した全曲・全アルバムを網羅したものではありません。
   今回のShazamデータに含まれる作品のうち、シングルを除いた6作品（ミニアルバムを含む）を集計しました。</p>
 <div class="table-scroll"><table><thead><tr><th>La'cryma Christiの対象作品</th><th class="n">収録曲</th><th class="n">数値あり</th></tr></thead><tbody><tr><td>Dwellers of a Sandcastle - EP</td><td class="n">5</td><td class="n">5</td></tr><tr><td>Sculpture of Time</td><td class="n">10</td><td class="n">10</td></tr><tr><td>Lhasa</td><td class="n">10</td><td class="n">10</td></tr><tr><td>Magic Theatre</td><td class="n">12</td><td class="n">12</td></tr><tr><td>&amp;.U</td><td class="n">11</td><td class="n">11</td></tr><tr><td>Deep Space Syndicate</td><td class="n">12</td><td class="n">11</td></tr></tbody></table></div>
-<p>比較ではLaputaもシングルとカップリング集を除き、アルバム・ミニアルバムの曲を使っています。数値がそろった曲はLaputaが<strong>76曲</strong>、La'cryma Christiが<strong>59曲</strong>です。</p>
+<p>今回の比較では、LaputaはShazamから数値の得られた<strong>92曲</strong>（上記のアルバム別集計から除外したマキシシングル『Shape～in the shape of wing～』『Silent on-looker』『深海』、アルバム『Material Pleasures』、カップリングコレクション『Laputa Coupling Collection + ***k [1996-1999 singles]』も含む）、La’cryma Christiは今回選定したアルバム・ミニアルバム6作品の<strong>59曲</strong>を対象にしています。</p>
 
 
 <h3>5つの数値を比べる</h3>
 <p>グラフの色はLaputaを赤、La'cryma Christiを空色にしています。</p>
-<svg id="radar-bands" class="chart radar" viewBox="0 0 820 540" role="img" xmlns="http://www.w3.org/2000/svg">
+<svg id="radar-bands" class="chart radar" viewBox="0 0 760 540" role="img" xmlns="http://www.w3.org/2000/svg">
 <polygon points="380.0,237.0 416.1,263.3 402.3,305.7 357.7,305.7 343.9,263.3" class="ring"/>
 <text x="385" y="234.0" class="tick">0.2</text>
 <polygon points="380.0,199.0 452.3,251.5 424.7,336.5 335.3,336.5 307.7,251.5" class="ring"/>
@@ -468,28 +452,24 @@ h3{padding-bottom:0}
 <line x1="380" y1="275" x2="268.3" y2="428.7" class="spoke"/>
 <line x1="380" y1="275" x2="199.3" y2="216.3" class="spoke"/>
 <text x="380.0" y="41.0" text-anchor="middle" class="axname">energy</text>
-<text x="380.0" y="58.0" text-anchor="middle" class="axsub">ハード寄り（高いほど）</text>
-<text x="575" y="194" text-anchor="start" class="axname">melodicness</text>
-<text x="575" y="211" text-anchor="start" class="axsub">
-<tspan x="575" dy="0">メロディアス寄り</tspan>
-<tspan x="575" dy="15">（高いほど）</tspan>
-</text>
-<text x="520" y="448" text-anchor="start" class="axname">acousticness</text>
-<text x="520" y="465" text-anchor="start" class="axsub">アコースティック度</text>
-<text x="240" y="448" text-anchor="end" class="axname">danceability</text>
-<text x="240" y="465" text-anchor="end" class="axsub">ノリやすさ</text>
-<text x="185" y="194" text-anchor="end" class="axname">valence</text>
-<text x="210" y="211" text-anchor="end" class="axsub">
-<tspan x="210" dy="0">曲調の明るさ</tspan>
-<tspan x="210" dy="15">（低いほどダーク寄り）</tspan>
-</text>
+<text x="380.0" y="58.0" text-anchor="middle" class="axsub">ハード寄り</text>
+<text x="590.0" y="193.0" text-anchor="middle" class="axname">melodicness</text>
+<text x="590.0" y="211.0" text-anchor="middle" class="axsub">メロディアス寄り</text>
+<text x="590.0" y="226.0" text-anchor="middle" class="axsub">（高いほど）</text>
+<text x="524.0" y="464.3" text-anchor="start" class="axname">acousticness</text>
+<text x="524.0" y="481.3" text-anchor="start" class="axsub">アコースティック度</text>
+<text x="236.0" y="464.3" text-anchor="end" class="axname">danceability</text>
+<text x="236.0" y="481.3" text-anchor="end" class="axsub">ノリやすさ</text>
+<text x="170.0" y="193.0" text-anchor="middle" class="axname">valence</text>
+<text x="170.0" y="211.0" text-anchor="middle" class="axsub">明るさ</text>
+<text x="170.0" y="226.0" text-anchor="middle" class="axsub">（低いほどダーク寄り）</text>
 <g class="series hover-series" data-key="lap" style="--c:#D00000">
-<polygon points="380.0,106.8 424.6,260.5 436.2,352.4 315.1,364.3 265.0,237.6" class="poly" fill-opacity="0.08" stroke-width="2"><title>Laputa</title></polygon>
-<circle cx="380.0" cy="106.8" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / energy = 0.89"><title>Laputa / energy = 0.89</title></circle>
-<circle cx="424.6" cy="260.5" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / melodicness = 0.25"><title>Laputa / melodicness = 0.25</title></circle>
-<circle cx="436.2" cy="352.4" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / acousticness = 0.50"><title>Laputa / acousticness = 0.50</title></circle>
-<circle cx="315.1" cy="364.3" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / danceability = 0.58"><title>Laputa / danceability = 0.58</title></circle>
-<circle cx="265.0" cy="237.6" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / valence = 0.64"><title>Laputa / valence = 0.64</title></circle>
+<polygon points="380.0,107.6 424.4,260.6 435.9,351.9 316.0,363.2 267.4,238.4" class="poly" fill-opacity="0.08" stroke-width="2"><title>Laputa</title></polygon>
+<circle cx="380.0" cy="107.6" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / energy = 0.88"><title>Laputa / energy = 0.88</title></circle>
+<circle cx="424.4" cy="260.6" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / melodicness = 0.25"><title>Laputa / melodicness = 0.25</title></circle>
+<circle cx="435.9" cy="351.9" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / acousticness = 0.50"><title>Laputa / acousticness = 0.50</title></circle>
+<circle cx="316.0" cy="363.2" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / danceability = 0.57"><title>Laputa / danceability = 0.57</title></circle>
+<circle cx="267.4" cy="238.4" r="4" class="dot tip-target" tabindex="0" data-tip="Laputa / valence = 0.62"><title>Laputa / valence = 0.62</title></circle>
 </g>
 <g class="series hover-series" data-key="lc" style="--c:#78bce8">
 <polygon points="380.0,128.7 460.5,248.8 452.1,374.2 319.7,358.0 255.4,234.5" class="poly" fill-opacity="0.08" stroke-width="2"><title>La&#x27;cryma Christi</title></polygon>
@@ -501,16 +481,17 @@ h3{padding-bottom:0}
 </g>
 </svg>
 <figcaption><b>図3　LaputaとLa'cryma Christiの平均値。</b>各バンドの対象作品から、数値がそろった曲を集めて単純平均しています。</figcaption>
-<div class="table-scroll"><table><thead><tr><th>項目</th><th>Laputa（n=76）</th><th>La'cryma Christi（n=59）</th></tr></thead><tbody><tr><td>energy</td><td class="n">0.885</td><td class="n">0.770</td></tr><tr><td>melodicness</td><td class="n">0.247</td><td class="n">0.446</td></tr><tr><td>acousticness</td><td class="n">0.503</td><td class="n">0.646</td></tr><tr><td>danceability</td><td class="n">0.581</td><td class="n">0.540</td></tr><tr><td>valence</td><td class="n">0.637</td><td class="n">0.690</td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>項目</th><th>Laputa（n=92）</th><th>La'cryma Christi（n=59）</th></tr></thead><tbody><tr><td>energy</td><td class="n">0.881</td><td class="n">0.770</td></tr><tr><td>melodicness</td><td class="n">0.246</td><td class="n">0.446</td></tr><tr><td>acousticness</td><td class="n">0.500</td><td class="n">0.646</td></tr><tr><td>danceability</td><td class="n">0.573</td><td class="n">0.540</td></tr><tr><td>valence</td><td class="n">0.623</td><td class="n">0.690</td></tr></tbody></table></div>
 <p>今回のデータでは、Laputaはenergyが高く、acousticnessとmelodicnessが低めでした。La'cryma Christiの方がShazamの数値上はメロディアスという結果になりました。
   La'cryma Christiの曲を今回改めて聞いてみたんですが（※浮気ではない）、メロディーいい曲多いですよね。明るい曲は元気でます。TAKAさんも歌上手いし、LEVINさんむちゃ可愛くないですか？　HIROさんを今年MORRIEさんのライブで拝見したのですが、今も美貌を保っていらっしゃいましたよ（余談、笑）。
-  valence（曲調の明るさ）0はLa'cryma Christiよりやや低く出ています。一方、danceabilityの差は比較的小さくなっていました。</p>
+  valence（曲調の明るさ）はLa'cryma Christiよりやや低く出ています。一方、danceabilityの差は比較的小さくなっていました。</p>
 
 <h3>「ハードでダーク」な曲はどこにある？</h3>
-<p>LaputaとLa'cryma Christiの曲ごとのenergyとvalenceを散布図にしました。ここでは便宜上、私みょんの独断と偏見になりますが、energyが<strong>0.8以上</strong>を「ハード寄り」、valenceが<strong>0.5未満</strong>を「ダーク寄り」とし、その両方を満たす範囲を「ハード×ダークの目安」としました。
-  この条件に入るLaputaの曲は、<strong>「Treat your Fuck」</strong>（『Sparks Monkey』）、<strong>「Blast-Off Time」</strong>（『楽～ヘブン～園』）、<strong>「MARK MARS」</strong>（『絵～エマダラ～斑』）、<strong>「奈落の底」</strong>（『眩めく廃人』）、<strong>「ALKALOID」</strong>（『絵～エマダラ～斑』）、<strong>「Starting paranoia」</strong>（『翔～カケラ～裸』）、<strong>「OVER MIND」</strong>（『絵～エマダラ～斑』）の7曲でした。
+<p>LaputaとLa'cryma Christiの曲ごとのenergyとvalenceを散布図にしました。ここでは便宜上、私みょんの独断と偏見になりますが、energyが0.8以上、valenceが0.5未満の範囲を「ハード×ダークの目安」としてみました。
+  この条件に入るLaputaの曲は、<strong>「BUZZ」</strong>、<strong>「舌 (00mix)」</strong>、<strong>「Treat your Fuck」</strong>、<strong>「奈落の底」</strong>、<strong>「Blast-Off Time」</strong>、<strong>「ALKALOID」</strong>、<strong>「MARK MARS」</strong>、<strong>「OVER MIND」</strong>、<strong>「Starting paranoia」</strong>の9曲でした。
 
-  これは今回のデータと設定した閾値による抽出であり、楽曲の性格を確定する分類ではありません。閾値をどこに置くかによって結果は変わりますが、energy 0.8以上をハード寄りとすることで、Laputaの中でも強度の高い曲を幅広く拾えるようにしています。点にマウスを重ねると、<strong>バンド名・曲名・収録作品・数値</strong>が表示されます。</p>
+  これは今回のデータと設定した閾値による抽出であり、楽曲の性格を確定する分類ではないんですが、思ってたのと違うのか、合っているのか？　
+  Laputaの曲については、私としては自分の予想と半分くらいあっているのかなと思いました。点にマウスを重ねると、<strong>バンド名・曲名・収録作品・数値</strong>が表示されます。</p>
 <p class="note-text">※各点にマウスポインターを重ねると曲名・収録作品・数値が表示されます。ツールチップ機能はPCでの閲覧を推奨します（スマートフォンでは表示されない場合があります）。</p>
 <svg id="scatter" class="chart" viewBox="0 0 780 580" role="img" xmlns="http://www.w3.org/2000/svg">
 <rect x="64" y="26.0" width="343.0" height="96.8" class="zone"/>
@@ -540,7 +521,22 @@ h3{padding-bottom:0}
 <line x1="750.0" y1="26" x2="750.0" y2="510" class="grid"/>
 <text x="750.0" y="530" text-anchor="middle" class="tick">1.0</text>
 <g class="scatter-series" style="--c:#D00000">
+<circle cx="208.06" cy="166.36" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Pink animals｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.71 / valence 0.21" fill="#ff4d5a"><title>Laputa｜Pink animals｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.71 / valence 0.21</title></circle>
+<circle cx="338.40" cy="151.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜×××k animals｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.74 / valence 0.40" fill="#ff4d5a"><title>Laputa｜×××k animals｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.74 / valence 0.40</title></circle>
+<circle cx="413.86" cy="30.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Beautiful Place｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.99 / valence 0.51" fill="#ff4d5a"><title>Laputa｜Beautiful Place｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.99 / valence 0.51</title></circle>
+<circle cx="242.36" cy="268.00" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Tomorrow｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.50 / valence 0.26" fill="#ff4d5a"><title>Laputa｜Tomorrow｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.50 / valence 0.26</title></circle>
+<circle cx="461.88" cy="103.44" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜木洩れ陽｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.84 / valence 0.58" fill="#ff4d5a"><title>Laputa｜木洩れ陽｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.84 / valence 0.58</title></circle>
+<circle cx="523.62" cy="55.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜君の声｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.94 / valence 0.67" fill="#ff4d5a"><title>Laputa｜君の声｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.94 / valence 0.67</title></circle>
+<circle cx="612.80" cy="50.20" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Squall｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.95 / valence 0.80" fill="#ff4d5a"><title>Laputa｜Squall｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.95 / valence 0.80</title></circle>
+<circle cx="626.52" cy="30.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜WITH the WIND｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.99 / valence 0.82" fill="#ff4d5a"><title>Laputa｜WITH the WIND｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.99 / valence 0.82</title></circle>
+<circle cx="310.96" cy="98.60" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜BUZZ｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.85 / valence 0.36" fill="#ff4d5a"><title>Laputa｜BUZZ｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.85 / valence 0.36</title></circle>
+<circle cx="262.94" cy="30.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜舌 (00mix)｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.99 / valence 0.29" fill="#ff4d5a"><title>Laputa｜舌 (00mix)｜Laputa Coupling Collection + ***k [1996-1999 singles]｜energy 0.99 / valence 0.29</title></circle>
 <circle cx="208.06" cy="142.16" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜OΦΦ｜Material Pleasures - EP｜energy 0.76 / valence 0.21" fill="#ff4d5a"><title>Laputa｜OΦΦ｜Material Pleasures - EP｜energy 0.76 / valence 0.21</title></circle>
+<circle cx="509.90" cy="108.28" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Shape～in the shape of wing～｜Shape～in the shape of wing～ - Single｜energy 0.83 / valence 0.65" fill="#ff4d5a"><title>Laputa｜Shape～in the shape of wing～｜Shape～in the shape of wing～ - Single｜energy 0.83 / valence 0.65</title></circle>
+<circle cx="455.02" cy="88.92" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Ticker｜Shape～in the shape of wing～ - Single｜energy 0.87 / valence 0.57" fill="#ff4d5a"><title>Laputa｜Ticker｜Shape～in the shape of wing～ - Single｜energy 0.87 / valence 0.57</title></circle>
+<circle cx="619.66" cy="64.72" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Final｜Shape～in the shape of wing～ - Single｜energy 0.92 / valence 0.81" fill="#ff4d5a"><title>Laputa｜Final｜Shape～in the shape of wing～ - Single｜energy 0.92 / valence 0.81</title></circle>
+<circle cx="557.92" cy="64.72" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Silent on-looker｜Silent on-looker - Single｜energy 0.92 / valence 0.72" fill="#ff4d5a"><title>Laputa｜Silent on-looker｜Silent on-looker - Single｜energy 0.92 / valence 0.72</title></circle>
+<circle cx="585.36" cy="55.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜DAY AFTER DAY｜Silent on-looker - Single｜energy 0.94 / valence 0.76" fill="#ff4d5a"><title>Laputa｜DAY AFTER DAY｜Silent on-looker - Single｜energy 0.94 / valence 0.76</title></circle>
 <circle cx="599.08" cy="50.20" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Real world｜Sparks Monkey - EP｜energy 0.95 / valence 0.78" fill="#ff4d5a"><title>Laputa｜Real world｜Sparks Monkey - EP｜energy 0.95 / valence 0.78</title></circle>
 <circle cx="242.36" cy="69.56" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Treat your Fuck｜Sparks Monkey - EP｜energy 0.91 / valence 0.26" fill="#ff4d5a"><title>Laputa｜Treat your Fuck｜Sparks Monkey - EP｜energy 0.91 / valence 0.26</title></circle>
 <circle cx="482.46" cy="55.04" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Freedom｜Sparks Monkey - EP｜energy 0.94 / valence 0.61" fill="#ff4d5a"><title>Laputa｜Freedom｜Sparks Monkey - EP｜energy 0.94 / valence 0.61</title></circle>
@@ -570,6 +566,7 @@ h3{padding-bottom:0}
 <circle cx="448.16" cy="30.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Borderline｜楽～ヘブン～園｜energy 0.99 / valence 0.56" fill="#ff4d5a"><title>Laputa｜Borderline｜楽～ヘブン～園｜energy 0.99 / valence 0.56</title></circle>
 <circle cx="503.04" cy="30.84" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Blindman&#x27;s Buff｜楽～ヘブン～園｜energy 0.99 / valence 0.64" fill="#ff4d5a"><title>Laputa｜Blindman&#x27;s Buff｜楽～ヘブン～園｜energy 0.99 / valence 0.64</title></circle>
 <circle cx="434.44" cy="26.00" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Black Sheep｜楽～ヘブン～園｜energy 1.00 / valence 0.54" fill="#ff4d5a"><title>Laputa｜Black Sheep｜楽～ヘブン～園｜energy 1.00 / valence 0.54</title></circle>
+<circle cx="420.72" cy="137.32" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Brand-new color｜深海 - Single｜energy 0.77 / valence 0.52" fill="#ff4d5a"><title>Laputa｜Brand-new color｜深海 - Single｜energy 0.77 / valence 0.52</title></circle>
 <circle cx="688.26" cy="35.68" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Scapegoat｜眩~めまい~暈｜energy 0.98 / valence 0.91" fill="#ff4d5a"><title>Laputa｜Scapegoat｜眩~めまい~暈｜energy 0.98 / valence 0.91</title></circle>
 <circle cx="660.82" cy="74.40" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜Vertigo｜眩~めまい~暈｜energy 0.90 / valence 0.87" fill="#ff4d5a"><title>Laputa｜Vertigo｜眩~めまい~暈｜energy 0.90 / valence 0.87</title></circle>
 <circle cx="571.64" cy="35.68" r="4.2" class="dot tip-target" tabindex="0" data-tip="Laputa｜too late｜眩~めまい~暈｜energy 0.98 / valence 0.74" fill="#ff4d5a"><title>Laputa｜too late｜眩~めまい~暈｜energy 0.98 / valence 0.74</title></circle>
@@ -681,7 +678,7 @@ h3{padding-bottom:0}
 <text x="407.0" y="558" text-anchor="middle" class="axtitle">valence（低いほどダーク寄り）→ 明るい</text>
 <text transform="translate(18,268.0) rotate(-90)" text-anchor="middle" class="axtitle">energy（高いほどハード寄り）</text>
 </svg>
-<figcaption><b>図5　曲ごとのenergyとvalence。</b>各点が1曲を表します。背景の領域は今回設定した目安で、Shazam公式の判定基準ではありません。</figcaption>
+<figcaption><b>図4　曲ごとのenergyとvalence。</b>各点が1曲を表します。背景の領域は今回設定した目安で、Shazam公式の判定基準ではありません。</figcaption>
 
 <h2>数字から見えてくること</h2>
 <p>今回の比較では、LaputaのenergyがLa'cryma Christiより高く、音の強さや密度に関係しそうな傾向があるように思われました。
@@ -690,18 +687,16 @@ h3{padding-bottom:0}
   なんか機械的な方法で音を評価しているんでしょう。歌詞は見ていないと思われますし。</p>
 <p>また、melodicnessはLaputaのほうがむしろ低く出ましたよ。akiさん、私困惑しています（汗）。
   akiさんの言う「メロディアス」は、旋律そのものや歌い方も含めて、音源を聴きながら考える必要があるって思いました。
-  数字で言ったら相対的にはそうなのかもしれないけど、絶対的にはLaputaはメロディアスな歌のバンドだと思っていますからね！。
+  数字で言ったら相対的にはそうなのかもしれないけど、絶対的にはLaputaはメロディアスな歌のバンドだと思っていますからね！（笑）。
   結局、「メロディアス」なのか、「ハードでダーク」なのかは、Laputaの歌唱と演奏、演出、聞く人の感覚によるところもあると思いますし。
   Shazamの機械的な数値だけでは捉えきれない部分も見えてくるんじゃないでしょうか。
   </p>
-<p>多分、Laputaの場合、「ダーク」は歌詞や世界観、「ハード」はバンドサウンド、「メロディアス」は旋律とボーカルの表現　――　このように分けて考えると、
-  akiさんが言っていたダーク・ハード・メロディアスが表現されているんじゃないかなと思いました。長年Laputaを聴いてきた廃人の皆さまには、きっとおなじみのことかもしれませんね。
-</p>
+<p>多分、Laputaの場合、「ダーク」は歌詞や世界観、「ハード」はバンドサウンド、「メロディアス」は旋律とボーカルの表現　――　このように分けて考えると、 akiさんが言っていたダーク・ハード・メロディアスが表現されているんじゃないかなと思いました。長年Laputaを聴いてきた廃人の皆さまには、きっとおなじみのことかもしれませんね。</p>
 <p class="note-text"><strong>備考：</strong>Shazamの5項目は算出方法が公開されていないため、名前からの推測を含みます。また、取得できなかった曲もあります。今回の結果は、取得できた音源の範囲での比較です。</p>
 
 <h2>参考・データについて</h2>
 <ul>
-<li>Shazamの楽曲ページに掲載された解析値を使用しています。2026年12月18〜19日に取得したデータです。</li>
+<li>Shazamの楽曲ページに掲載された解析値を使用しています。Laputaのデータは2026年12月15日、La’cryma Christiのデータは2026年12月19日に取得しました。</li>
 </ul>
 <h2>参考文献</h2>
 <ol><li id="ref1">加納一美『Laputa―from the cradle to the grave 1999』FOOL'S MATE extra、1999年10月27日、p.105。</li><li id="ref2">『ROCKiT!』No.28、1997年11月、シンコー・ミュージック、p.111。</li><li id="ref3">シンコー・ミュージック・ムック『Break Out BAND BIBLE』1997年、pp.21–23。</li></ol>
