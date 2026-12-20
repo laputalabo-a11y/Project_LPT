@@ -743,6 +743,19 @@ footer p {
     }
 }
 
+/* 目次ページ：末尾の余白を詰める（楽曲分析・コラム・書籍など共通） */
+.column-index .frame-content {
+    padding-bottom: 0;
+}
+
+.column-index .last-update {
+    margin-bottom: 0;
+}
+
+.column-index .article-footer {
+    margin-bottom: 0;
+}
+
 /* =========================================================
    管理人のコラム
    ========================================================= */
