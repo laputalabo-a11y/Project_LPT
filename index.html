@@ -278,7 +278,10 @@
                     const frame = document.getElementById("contentFrame");
 
                     function resizeContentFrame() {
-                        if (window.innerWidth > 1024 || !frame.contentDocument) return;
+                        if (!frame.contentDocument) return;
+                        const currentDoc = frame.contentDocument;
+                        const isIndexPage = currentDoc.body && currentDoc.body.classList.contains('column-index');
+                        if (window.innerWidth > 1024 && !isIndexPage) return;
 
                         const doc = frame.contentDocument;
                         const body = doc.body;
@@ -296,7 +299,9 @@
                     }
 
                     frame.addEventListener("load", function () {
-                        if (window.innerWidth > 1024) return;
+                        const doc = frame.contentDocument;
+                        const isIndexPage = doc && doc.body && doc.body.classList.contains('column-index');
+                        if (window.innerWidth > 1024 && !isIndexPage) return;
 
                         resizeContentFrame();
 
