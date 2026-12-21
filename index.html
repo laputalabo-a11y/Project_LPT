@@ -305,7 +305,6 @@
 
                         resizeContentFrame();
 
-                        const doc = frame.contentDocument;
                         if (doc && "ResizeObserver" in window) {
                             const observer = new ResizeObserver(resizeContentFrame);
                             observer.observe(doc.documentElement);
