@@ -301,7 +301,12 @@
                     frame.addEventListener("load", function () {
                         const doc = frame.contentDocument;
                         const isIndexPage = doc && doc.body && doc.body.classList.contains('column-index');
-                        if (window.innerWidth > 1024 && !isIndexPage) return;
+
+                        // PCでは目次以外のページを通常のiframe高さに戻す
+                        if (window.innerWidth > 1024 && !isIndexPage) {
+                            frame.style.height = "";
+                            return;
+                        }
 
                         resizeContentFrame();
 
