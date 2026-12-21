@@ -280,9 +280,6 @@
                     function resizeContentFrame() {
                         if (!frame.contentDocument) return;
                         const currentDoc = frame.contentDocument;
-                        const isIndexPage = currentDoc.body && currentDoc.body.classList.contains('column-index');
-                        if (window.innerWidth > 1024 && !isIndexPage) return;
-
                         const doc = frame.contentDocument;
                         const body = doc.body;
                         const root = doc.documentElement;
@@ -300,14 +297,6 @@
 
                     frame.addEventListener("load", function () {
                         const doc = frame.contentDocument;
-                        const isIndexPage = doc && doc.body && doc.body.classList.contains('column-index');
-
-                        // PCでは目次以外のページを通常のiframe高さに戻す
-                        if (window.innerWidth > 1024 && !isIndexPage) {
-                            frame.style.height = "";
-                            return;
-                        }
-
                         resizeContentFrame();
 
                         if (doc && "ResizeObserver" in window) {
