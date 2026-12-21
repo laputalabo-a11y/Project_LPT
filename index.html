@@ -270,53 +270,123 @@
                 class="content-frame"
                 name="contentFrame"
                 src="home.html"
-                title="Project LPT content">
+                title="Project LPT content" scrolling="no">
             </iframe>
 
             <script>
                 (function () {
                     const frame = document.getElementById("contentFrame");
 
-                    function resizeContentFrame() {
-                        if (!frame.contentDocument) return;
-                        const currentDoc = frame.contentDocument;
+                    let resizeObserver = null;
+                    let mutationObserver = null;
+                    let imageLoadHandler = null;
+                    let resizeTimer = null;
+
+                    function disconnectObservers() {
+                        if (resizeObserver) {
+                            resizeObserver.disconnect();
+                            resizeObserver = null;
+                        }
+                        if (mutationObserver) {
+                            mutationObserver.disconnect();
+                            mutationObserver = null;
+                        }
+
                         const doc = frame.contentDocument;
+                        if (imageLoadHandler && doc) {
+                            doc.removeEventListener("load", imageLoadHandler, true);
+                            imageLoadHandler = null;
+                        }
+                    }
+
+                    function measureContent() {
+                        const doc = frame.contentDocument;
+                        if (!doc || !doc.body || !doc.documentElement) return;
+
                         const body = doc.body;
                         const root = doc.documentElement;
-                        if (!body || !root) return;
-
-                        const height = Math.max(
+                        const height = Math.ceil(Math.max(
                             body.scrollHeight,
                             body.offsetHeight,
                             root.scrollHeight,
-                            root.offsetHeight
-                        );
+                            root.offsetHeight,
+                            body.getBoundingClientRect().height
+                        ));
 
-                        frame.style.height = height + "px";
+                        const currentHeight = parseFloat(frame.style.height) || 0;
+                        if (Math.abs(height - currentHeight) > 1) {
+                            frame.style.height = Math.max(height, 1) + "px";
+                        }
+                    }
+
+                    function scheduleMeasure() {
+                        requestAnimationFrame(function () {
+                            requestAnimationFrame(measureContent);
+                        });
                     }
 
                     frame.addEventListener("load", function () {
-                        const doc = frame.contentDocument;
-                        resizeContentFrame();
+                        disconnectObservers();
 
-                        if (doc && "ResizeObserver" in window) {
-                            const observer = new ResizeObserver(resizeContentFrame);
-                            observer.observe(doc.documentElement);
-                            if (doc.body) observer.observe(doc.body);
+                        // Reset before measuring so the previous page height is not retained.
+                        frame.style.height = "1px";
+                        window.scrollTo(0, 0);
+
+                        const doc = frame.contentDocument;
+                        if (!doc || !doc.body || !doc.documentElement) return;
+
+                        scheduleMeasure();
+
+                        if ("ResizeObserver" in window) {
+                            resizeObserver = new ResizeObserver(scheduleMeasure);
+                            resizeObserver.observe(doc.documentElement);
+                            resizeObserver.observe(doc.body);
                         }
 
-                        if (doc && doc.documentElement) {
-                            const mutationObserver = new MutationObserver(resizeContentFrame);
-                            mutationObserver.observe(doc.documentElement, {
-                                childList: true,
-                                subtree: true,
-                                attributes: true,
-                                characterData: true
-                            });
+                        mutationObserver = new MutationObserver(scheduleMeasure);
+                        mutationObserver.observe(doc.documentElement, {
+                            childList: true,
+                            subtree: true,
+                            characterData: true
+                        });
+
+                        imageLoadHandler = function (event) {
+                            const target = event.target;
+                            if (target && (
+                                target.tagName === "IMG" ||
+                                target.tagName === "IFRAME"
+                            )) {
+                                scheduleMeasure();
+                            }
+                        };
+                        doc.addEventListener("load", imageLoadHandler, true);
+
+                        // Re-measure after web fonts finish loading, since font metrics can change page height.
+                        if (doc.fonts && doc.fonts.ready) {
+                            doc.fonts.ready.then(scheduleMeasure).catch(function () {});
                         }
                     });
 
-                    window.addEventListener("resize", resizeContentFrame);
+                    // Keep scrolling in the outer page only.
+                    frame.setAttribute("scrolling", "no");
+
+                    document.querySelectorAll('a[target="contentFrame"]').forEach(function (link) {
+                        link.addEventListener("click", function () {
+                            window.scrollTo(0, 0);
+                        });
+                    });
+
+                    const mobileSelect = document.querySelector(".mobile-menu select");
+                    if (mobileSelect) {
+                        mobileSelect.addEventListener("change", function () {
+                            if (this.value) window.scrollTo(0, 0);
+                        });
+                    }
+
+                    window.addEventListener("resize", function () {
+                        clearTimeout(resizeTimer);
+                        resizeTimer = setTimeout(scheduleMeasure, 100);
+                    });
                 })();
             </script>
 
