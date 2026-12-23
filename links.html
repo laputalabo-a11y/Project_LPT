@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links | Project LPT</title>
+    <link rel="stylesheet" href="css/style.css?v=2026122122">
+    <style>
+        .link-section { margin: 40px auto; max-width: 900px; }
+        .link-list { margin: 18px 0 0; padding: 0; list-style: none; }
+        .link-item { padding: 16px 12px; border-top: 1px dotted var(--border); }
+        .link-item:last-child { border-bottom: 1px dotted var(--border); }
+        .link-item a { color: var(--accent); font-size: 16px; text-decoration: none; transition: color 0.2s; }
+        .link-item a:hover { color: var(--kouichi); text-decoration: underline; }
+        .shop-links { margin: 10px 0 0 12px; padding-left: 20px; color: var(--text-muted); line-height: 2; font-size: 13px; }
+        .shop-links a { color: var(--accent); text-decoration: none; }
+        .shop-links a:hover { color: var(--kouichi); text-decoration: underline; }
+        .link-item p { margin: 6px 0 0; padding-left: 12px; color: var(--text-muted); font-size: 13px; line-height: 1.8; }
+        .home-link { margin: 28px 0 12px; text-align: center; }
+        .home-link a { color: var(--accent); text-decoration: none; font-size: 14px; letter-spacing: 0.08em; }
+        .home-link a:hover { color: var(--kouichi); text-decoration: underline; }
+        .link-footer { position: relative; min-height: 52px; margin-top: 18px; }
+        .link-footer .page-view-count { position: absolute; right: 0; bottom: 0; margin: 0; text-align: right; }
+        @media (max-width: 1024px) { .frame-content { padding: 24px 16px 50px; } }
+    </style>
+    <script src="js/analytics.js"></script>
+</head>
+<body class="frame-page">
+<div class="frame-content analysis-page">
+    <h2>LINKS</h2>
+    <p>Laputaに関する公式情報や、音楽資料・古書・雑誌などを探す際に参考となるウェブサイトをまとめています。</p>
+    <section class="link-section">
+        <h3>Official &amp; Reference</h3>
+        <ul class="link-list">
+            <li class="link-item">
+                <a href="https://laputa-all-burst.jp/" target="_blank" rel="noopener noreferrer">Laputa ALL BURST</a>
+                <p>Laputaの公式サイト。公式からのお知らせや関連情報を確認できます。</p>
+            </li>
+            <li class="link-item">
+                <a href="https://ja.wikipedia.org/wiki/Laputa" target="_blank" rel="noopener noreferrer">Laputa - Wikipedia</a>
+                <p>Laputaの活動歴、メンバー、作品などを概観できる百科事典の記事です。記載内容は他資料との照合を推奨します。</p>
+            </li>
+        </ul>
+    </section>
+    <section class="link-section">
+        <h3>Books &amp; Archives</h3>
+        <ul class="link-list">
+            <li class="link-item">
+                <p>以下の3サイトは、管理人のみょんがLaputa関連の古本・雑誌・音楽資料などの購入によく利用しているサイトです。</p>
+                <ul class="shop-links">
+                    <li><a href="https://www.bunken-shoin.co.jp/" target="_blank" rel="noopener noreferrer">文献書院 / ブンケン・ロック・サイド</a></li>
+                    <li><a href="https://www.rockonking.com/" target="_blank" rel="noopener noreferrer">ロック オン キング</a></li>
+                    <li><a href="https://www.suruga-ya.jp/" target="_blank" rel="noopener noreferrer">駿河屋</a></li>
+                </ul>
+            </li>
+            <li class="link-item">
+                <a href="https://ndlsearch.ndl.go.jp/" target="_blank" rel="noopener noreferrer">国立国会図書館サーチ</a>
+                <p>蔵書や雑誌記事の検索に加え、Laputaに関する記事・資料の複写サービスを利用する際にも活用しています。</p>
+            </li>
+        </ul>
+    </section>
+    <hr>
+    <div class="link-footer">
+        <p class="home-link"><a href="home.html">← HOME</a></p>
+        <p class="page-view-count">VIEW <span id="page-views">...</span></p>
+    </div>
+</div>
+</body>
+</html>
