@@ -1030,3 +1030,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .crunch-catlinks{white-space:normal;font-size:11px;line-height:1.6}
   .crunch-copy{white-space:normal}
 }
+
+/* リンク色統一（更新情報の赤・マウスオーバーで白） */
+body a,body a:visited{color:#f00 !important}
+body a:hover{color:#fff !important}
