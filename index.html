@@ -1,448 +1,84 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Project LPT</title>
     <link rel="canonical" href="https://project-lpt.com/">
-
     <meta name="google-site-verification" content="e9Y4KC9WvQGru0-GRKAevb1Km2b6At3_px9catxaxpg" />
-
-    <link rel="stylesheet" href="css/style.css?v=2026122122">
-
-    <style>
-        /* 上部タイトルを固定 */
-        .site > header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: #000;
-        }
-
-        /* PC用メニュー */
-        .menu {
-            position: sticky;
-            top: 0;
-            align-self: flex-start;
-            max-height: calc(100vh - 20px);
-            overflow-y: auto;
-            z-index: 900;
-        }
-
-        /* Project LPT ロゴ */
-        header .site-logo {
-            display: block;
-            width: min(520px, 90%);
-            height: auto;
-            margin: 0 auto;
-        }
-
-        /* BBSリンクの色 */
-        .bbs-link,
-        .bbs-link:visited,
-        .bbs-link:hover,
-        .bbs-link:active {
-            color: #990000;
-        }
-
-        /* スマホ・タブレット */
-        @media (max-width: 1024px) {
-
-            .site > header {
-                position: static;
-            }
-
-            .menu {
-                position: static;
-                max-height: none;
-                overflow: visible;
-                z-index: auto;
-            }
-        }
-    </style>
-
+    <link rel="stylesheet" href="css/style.css?v=20261229crunch">
     <script src="js/analytics.js"></script>
 </head>
-
 <body>
-
-<div class="site">
-
-    <!-- ヘッダー -->
-    <header>
+<div class="site crunch-site">
+    <header class="crunch-header">
         <a href="home.html" target="contentFrame" aria-label="HOMEへ戻る">
-            <img
-                src="images/project-lpt-logo.png"
-                alt="Project LPT"
-                class="site-logo">
+            <img src="images/project-lpt-logo.png" alt="Project LPT" class="crunch-logo">
         </a>
-        <p class="site-subtitle">Laputa Analysis Project</p>
+        <div class="crunch-headright">
+            <select class="crunch-nav" aria-label="MENU"
+                    onchange="if(this.value) window.frames['contentFrame'].location.href=this.value">
+                <option value="" disabled>PROJECT LPT</option>
+                <option value="" disabled>&lt;&lt;楽曲分析&gt;&gt;</option>
+                <option value="analysis.html">┗ 分析一覧</option>
+                <option value="" disabled>&lt;&lt;記事分析&gt;&gt;</option>
+                <option value="book.html">┣ 書籍からの分析</option>
+                <option value="under-construction.html">┗ 2ch／5chからの分析 🚧</option>
+                <option value="" disabled>&lt;&lt;aki&gt;&gt;</option>
+                <option value="under-construction.html">┣ 楽曲分析 🚧</option>
+                <option value="under-construction.html">┣ Twitter分析 🚧</option>
+                <option value="under-construction.html">┗ その他分析 🚧</option>
+                <option value="" disabled>&lt;&lt;管理人のコラム&gt;&gt;</option>
+                <option value="column.html">┗ コラム一覧</option>
+                <option value="about.html">About Project LPT</option>
+                <option value="links.html">Links</option>
+                <option value="home.html" selected>HOME</option>
+            </select>
+            <div class="crunch-catlinks">|<a href="https://laputa-all-burst.jp/index.html" target="_blank" rel="noopener noreferrer">Laputa</a>|<a href="https://projectlpt.bbs.wox.cc" target="_blank" rel="noopener noreferrer">BBS</a>|<a href="https://x.com/Project_LPT/" target="_blank" rel="noopener noreferrer">X</a>|</div>
+            <div class="crunch-copy">Laputa Analysis Project / Since 2026</div>
+        </div>
     </header>
 
-
-    <div class="layout">
-
-        <!-- スマホ用メニュー -->
-        <div class="mobile-menu">
-
-            <select onchange="if(this.value) window.frames['contentFrame'].location.href=this.value">
-
-                <option value="">▼ MENU</option>
-
-                <option value="home.html">HOME</option>
-
-                <optgroup label="楽曲分析">
-                    <option value="analysis.html">楽曲分析</option>
-                    <option value="under-construction.html">その他分析 🚧</option>
-                </optgroup>
-
-                <optgroup label="記事分析">
-                    <option value="book.html">書籍からの分析</option>
-                    <option value="under-construction.html">2ch・5ch分析 🚧</option>
-                </optgroup>
-
-                <optgroup label="aki Solo Works">
-                    <option value="under-construction.html">楽曲分析 🚧</option>
-                    <option value="under-construction.html">Twitter分析 🚧</option>
-                    <option value="under-construction.html">その他分析 🚧</option>
-                </optgroup>
-
-                <optgroup label="Garage">
-                    <option value="under-construction.html">akiの愛車 🚧</option>
-                </optgroup>
-
-                <optgroup label="研究資料">
-                    <option value="under-construction.html">アルバム一覧 🚧</option>
-                    <option value="under-construction.html">参考文献一覧 🚧</option>
-                </optgroup>
-
-                <option value="column.html">管理人のコラム</option>
-                <option value="about.html">ABOUT Project LPT</option>
-                <option value="links.html">Links</option>
-
-            </select>
-
-            <!-- スマホ用BBS -->
-            <a href="https://projectlpt.bbs.wox.cc"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="bbs-link">
-                掲示板
-            </a>
-
-        </div>
-
-
-        <!-- PC用メニュー -->
-        <nav class="menu">
-
-            <h2>MENU</h2>
-
-            <a href="home.html" target="contentFrame">
-                HOME
-            </a>
-
-
-            <h3>楽曲分析</h3>
-
-            <ul>
-                <li>
-                    <a href="analysis.html"
-                       target="contentFrame">
-                        楽曲分析
-                    </a>
-                </li>
-
-                <li>
-                    <a href="under-construction.html"
-                       target="contentFrame">
-                        その他分析🚧
-                    </a>
-                </li>
-            </ul>
-
-
-            <h3>記事分析</h3>
-
-            <ul>
-                <li>
-                    <a href="book.html"
-                       target="contentFrame">
-                        書籍からの分析
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="under-construction.html"
-                       target="contentFrame">
-                        2ch・5ch分析🚧
-                    </a>
-                </li>
-            </ul>
-
-
-            <h3>aki Solo Works</h3>
-
-            <ul>
-                <li>
-                    <a href="under-construction.html"
-                       target="contentFrame">
-                        楽曲分析🚧
-                    </a>
-                </li>
-
-                <li>
-                    <a href="under-construction.html"
-                       target="contentFrame">
-                        Twitter分析🚧
-                    </a>
-                </li>
-
-                <li>
-                    <a href="under-construction.html"
-                       target="contentFrame">
-                        その他分析🚧
-                    </a>
-                </li>
-            </ul>
-
-
-            <h3>Garage</h3>
-
-            <ul>
-                <li>
-                    <a href="under-construction.html"
-                       target="contentFrame">
-                        akiの愛車🚧
-                    </a>
-                </li>
-            </ul>
-
-
-            <h3>研究資料</h3>
-
-            <ul>
-                <li>
-                    <a href="under-construction.html"
-                       target="contentFrame">
-                        アルバム一覧🚧
-                    </a>
-                </li>
-
-                <li>
-                    <a href="under-construction.html"
-                       target="contentFrame">
-                        参考文献一覧🚧
-                    </a>
-                </li>
-            </ul>
-
-
-            <a href="column.html"
-               target="contentFrame">
-                管理人のコラム
-            </a>
-
-            <a href="about.html"
-               target="contentFrame">
-                ABOUT Project LPT
-            </a>
-
-            <a href="links.html" target="contentFrame">
-                Links
-            </a>
-
-
-            <!-- PC用BBS -->
-            <a href="https://projectlpt.bbs.wox.cc"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="bbs-link">
-                BBS（掲示板）
-            </a>
-
-        </nav>
-
-
-        <!-- メインコンテンツ -->
-        <main class="content">
-
-            <iframe
-                id="contentFrame"
-                class="content-frame"
-                name="contentFrame"
-                src="home.html"
-                title="Project LPT content" scrolling="no">
-            </iframe>
-
-            <script>
-                (function () {
-                    const frame = document.getElementById("contentFrame");
-
-                    let resizeObserver = null;
-                    let mutationObserver = null;
-                    let imageLoadHandler = null;
-                    let resizeTimer = null;
-
-                    function disconnectObservers() {
-                        if (resizeObserver) {
-                            resizeObserver.disconnect();
-                            resizeObserver = null;
-                        }
-                        if (mutationObserver) {
-                            mutationObserver.disconnect();
-                            mutationObserver = null;
-                        }
-
-                        const doc = frame.contentDocument;
-                        if (imageLoadHandler && doc) {
-                            doc.removeEventListener("load", imageLoadHandler, true);
-                            imageLoadHandler = null;
-                        }
-                    }
-
-                    function measureContent() {
-                        const doc = frame.contentDocument;
-                        if (!doc || !doc.body || !doc.documentElement) return;
-
-                        const body = doc.body;
-                        const root = doc.documentElement;
-                        const height = Math.ceil(Math.max(
-                            body.scrollHeight,
-                            body.offsetHeight,
-                            root.scrollHeight,
-                            root.offsetHeight,
-                            body.getBoundingClientRect().height
-                        ));
-
-                        const currentHeight = parseFloat(frame.style.height) || 0;
-                        if (Math.abs(height - currentHeight) > 1) {
-                            frame.style.height = Math.max(height, 1) + "px";
-                        }
-                    }
-
-                    function scheduleMeasure() {
-                        requestAnimationFrame(function () {
-                            requestAnimationFrame(measureContent);
-                        });
-                    }
-
-                    frame.addEventListener("load", function () {
-                        disconnectObservers();
-
-                        // Reset before measuring so the previous page height is not retained.
-                        frame.style.height = "1px";
-                        window.scrollTo(0, 0);
-
-                        const doc = frame.contentDocument;
-                        if (!doc || !doc.body || !doc.documentElement) return;
-
-                        scheduleMeasure();
-
-                        if ("ResizeObserver" in window) {
-                            resizeObserver = new ResizeObserver(scheduleMeasure);
-                            resizeObserver.observe(doc.documentElement);
-                            resizeObserver.observe(doc.body);
-                        }
-
-                        mutationObserver = new MutationObserver(scheduleMeasure);
-                        mutationObserver.observe(doc.documentElement, {
-                            childList: true,
-                            subtree: true,
-                            characterData: true
-                        });
-
-                        imageLoadHandler = function (event) {
-                            const target = event.target;
-                            if (target && (
-                                target.tagName === "IMG" ||
-                                target.tagName === "IFRAME"
-                            )) {
-                                scheduleMeasure();
-                            }
-                        };
-                        doc.addEventListener("load", imageLoadHandler, true);
-
-                        // Re-measure after web fonts finish loading, since font metrics can change page height.
-                        if (doc.fonts && doc.fonts.ready) {
-                            doc.fonts.ready.then(scheduleMeasure).catch(function () {});
-                        }
-                    });
-
-                    // Keep scrolling in the outer page only.
-                    frame.setAttribute("scrolling", "no");
-
-                    document.querySelectorAll('a[target="contentFrame"]').forEach(function (link) {
-                        link.addEventListener("click", function () {
-                            window.scrollTo(0, 0);
-                        });
-                    });
-
-                    const mobileSelect = document.querySelector(".mobile-menu select");
-                    if (mobileSelect) {
-                        mobileSelect.addEventListener("change", function () {
-                            if (this.value) window.scrollTo(0, 0);
-                        });
-                    }
-
-                    window.addEventListener("resize", function () {
-                        clearTimeout(resizeTimer);
-                        resizeTimer = setTimeout(scheduleMeasure, 100);
-                    });
-                })();
-            </script>
-
-        </main>
-
-    </div>
-
-
-    <!-- フッター -->
-    <footer>
-
-        <div class="external-links">
-
-            <a href="https://laputa-all-burst.jp/index.html"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                <img src="images/allburst.png"
-                     alt="Laputa ALL BURST"
-                     class="link-banner">
-
-            </a>
-
-
-            <a href="https://vk.gy/artists/laputa/"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="text-link">
-
-                vk.gy - Laputa
-
-            </a>
-
-
-            <a href="https://x.com/Project_LPT/"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                <img src="images/x.jpeg"
-                     alt="Project LPT on X"
-                     class="link-banner">
-
-            </a>
-
-        </div>
-
+    <main class="content crunch-content">
+        <iframe id="contentFrame" class="content-frame" name="contentFrame"
+                src="home.html" title="Project LPT content"></iframe>
+    </main>
+
+    <footer class="crunch-footer">
         <p>Project LPT / Since 2026</p>
-
     </footer>
-
 </div>
-
+<script>
+(function () {
+    var frame = document.getElementById('contentFrame');
+    function resize() {
+        try {
+            var doc = frame.contentDocument;
+            if (!doc || !doc.body) return;
+            var h = Math.max(
+                doc.body.scrollHeight, doc.documentElement.scrollHeight,
+                doc.body.offsetHeight, doc.documentElement.offsetHeight);
+            if (h > 0) frame.style.height = h + 'px';
+        } catch (e) {}
+    }
+    frame.addEventListener('load', function () {
+        window.scrollTo(0, 0);
+        resize();
+        // 画像・フォント・Q&A等の後読み込みで高さが変わる分を追いかける
+        var n = 0;
+        var timer = setInterval(function () { resize(); if (++n >= 20) clearInterval(timer); }, 500);
+        try {
+            var doc = frame.contentDocument;
+            new MutationObserver(resize).observe(doc.body, {childList:true, subtree:true, attributes:true});
+            if (window.ResizeObserver) new ResizeObserver(resize).observe(doc.body);
+            doc.querySelectorAll('img').forEach(function (img) {
+                if (!img.complete) img.addEventListener('load', resize);
+            });
+            if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(resize);
+        } catch (e) {}
+    });
+    window.addEventListener('resize', resize);
+})();
+</script>
 </body>
 </html>
