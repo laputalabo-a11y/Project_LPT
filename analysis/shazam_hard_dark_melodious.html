@@ -144,6 +144,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--border-muted)
 }
 body{background:#000000;color:#e6edf3}
 figure{background:#1a1a1a;border-color:#555555}
+figure:has(#lines){background:#000000}
 .table-scroll table,tbody tr{background:#050505}
 th{background:#1a1a1a}
 tbody tr:nth-child(2n){background:#1a1a1a}
@@ -310,7 +311,7 @@ h3{padding-bottom:0}
 <p>横軸は発売日、縦軸はShazamの数値です。背景はレーベルの時期に分けています。インディーズ期、東芝EMI期、日本クラウン期の流れも合わせて見られます。点にマウスを重ねると、作品名・数値・対象曲数が表示されます。</p>
 <p class="note-text">※図中の点にマウスポインターを重ねると詳細が表示されます（ツールチップ）。ツールチップ機能はPCでの閲覧を推奨します（スマートフォンでは表示されない場合があります）。</p>
 <svg id="lines" class="chart" viewBox="0 0 900 500" role="img" xmlns="http://www.w3.org/2000/svg">
-<rect x="0" y="0" width="900" height="500" rx="8" fill="#0d1117"/>
+<rect x="0" y="0" width="900" height="500" rx="8" fill="#000000"/>
 <rect x="65.0" y="45" width="135.4" height="365" fill="#17212b" opacity="1"/>
 <text x="132.7" y="30" text-anchor="middle" fill="#dce4ec" font-size="13">インディーズ</text>
 <rect x="200.4" y="45" width="393.3" height="365" fill="#1c191e" opacity="1"/>
