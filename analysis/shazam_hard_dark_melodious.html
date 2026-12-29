@@ -12,7 +12,7 @@
   --m-energy:#bc4c00; --m-valence:#1a7f37; --m-melod:#8250df; --m-acoustic:#6e7781; --m-dance:#9a6700;
   --a1:#6f42c1; --a2:#3b5bdb; --a3:#0f8b8d; --a4:#2f9e44; --a5:#8a9a00; --a6:#e08e00; --a7:#8c6d46;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-  --sans:"Hiragino Mincho ProN", "Yu Mincho", "Hiragino Mincho Pro", serif;
+  --sans:Osaka, "Hiragino Kaku Gothic ProN", "Hiragino Kaku Gothic Pro", "Yu Gothic", "Meiryo", sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -136,17 +136,17 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--border-muted)
 
 /* Project LPT dark theme: GitHub-inspired */
 :root{
- --fg:#e6edf3; --fg-muted:#9da7b3; --bg:#000000; --bg-subtle:#161b22; --bg-inset:#21262d;
- --border:#30363d; --border-muted:#30363db3; --link:#58a6ff;
+ --fg:#e6edf3; --fg-muted:#9da7b3; --bg:#000000; --bg-subtle:#1a1a1a; --bg-inset:#050505;
+ --border:#555555; --border-muted:#555555b3; --link:#58a6ff;
  --lap:#ff4d5a; --lc:#78bce8;
  --m-energy:#ff9b54; --m-valence:#56d6a5; --m-melod:#c49bff; --m-acoustic:#8b949e; --m-dance:#f2cc60;
  --a1:#ff6b6b;--a2:#ffd166;--a3:#06d6a0;--a4:#4cc9f0;--a5:#c77dff;--a6:#f4a261;--a7:#a8dadc;
 }
 body{background:#000000;color:#e6edf3}
-figure{background:#252b33;border-color:#46515d}
-.table-scroll table,tbody tr{background:#000000}
-th{background:#161b22}
-tbody tr:nth-child(2n){background:#161b22}
+figure{background:#1a1a1a;border-color:#555555}
+.table-scroll table,tbody tr{background:#050505}
+th{background:#1a1a1a}
+tbody tr:nth-child(2n){background:#1a1a1a}
 .chart .ring,.chart .spoke,.chart .grid{stroke:#596572}
 .chart .tick,.chart .xs,.chart .axtitle{fill:#c5ced8;stroke:#252b33}
 .chart .axname,.chart .xl{fill:#f0f3f6;stroke:none;font-weight:700}
@@ -154,7 +154,7 @@ tbody tr:nth-child(2n){background:#161b22}
 #scatter .axtitle{fill:#e6edf3;stroke:none;font-weight:600}
 .series:hover polygon,.series:focus polygon{stroke-width:2;filter:drop-shadow(0 0 3px #ffffff66)}
 .series{cursor:pointer}
-.legend .chip{background:#21262d;color:#e6edf3;border-color:#46515d}
+.legend .chip{background:#1a1a1a;color:#e6edf3;border-color:#555555}
 
 /* Project LPT: red site marker bar */
 .topbar{background:#990000 !important;border-left:6px solid #ff4d5a}
