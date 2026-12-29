@@ -62,11 +62,12 @@
         } catch (e) {}
     }
     frame.addEventListener('load', function () {
-        [0, 100, 300, 800].forEach(function (ms) {
+        [0, 50, 150, 400, 1000, 2000].forEach(function (ms) {
             setTimeout(function () { window.scrollTo(0, 0); }, ms);
         });
         try {
             var path = frame.contentWindow.location.pathname.split('/').pop() || 'home.html';
+            if (path === 'index.html') path = 'home.html';
             var sel = document.querySelector('.crunch-nav');
             for (var i = 0; i < sel.options.length; i++) {
                 if (sel.options[i].value.split('?')[0].split('/').pop() === path) {
@@ -86,6 +87,9 @@
                 if (!img.complete) img.addEventListener('load', resize);
             });
             if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(resize);
+            doc.addEventListener('click', function (ev) {
+                if (ev.target.closest && ev.target.closest('a')) window.scrollTo(0, 0);
+            });
         } catch (e) {}
     });
     window.addEventListener('resize', resize);
