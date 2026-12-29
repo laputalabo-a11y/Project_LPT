@@ -1017,3 +1017,6 @@ footer p {
 .home-intro span{color:#888;font-size:11px}
 
 .crunch-catlinks .sep{color:#fff}
+
+/* 全ページOsaka系フォント統一（記事内の明朝指定も上書き） */
+body, body *{font-family:Osaka,"Hiragino Kaku Gothic ProN","Hiragino Kaku Gothic Pro","Yu Gothic","Meiryo",sans-serif !important}
