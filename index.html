@@ -55,9 +55,14 @@
         try {
             var doc = frame.contentDocument;
             if (!doc || !doc.body) return;
-            var h = Math.max(
-                doc.body.scrollHeight, doc.documentElement.scrollHeight,
-                doc.body.offsetHeight, doc.documentElement.offsetHeight);
+            // scrollHeightは現在のiframe高さ以上になるため、長い記事から戻ると縮まない。
+            // 中身の要素の一番下を直接測る。
+            var bottom = 0;
+            for (var i = 0; i < doc.body.children.length; i++) {
+                var r = doc.body.children[i].getBoundingClientRect();
+                if (r.bottom > bottom) bottom = r.bottom;
+            }
+            var h = Math.ceil(bottom);
             if (h > 0) frame.style.height = h + 'px';
         } catch (e) {}
     }
