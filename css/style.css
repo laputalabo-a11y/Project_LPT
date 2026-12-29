@@ -1020,3 +1020,13 @@ footer p {
 
 /* 全ページOsaka系フォント統一（記事内の明朝指定も上書き） */
 body, body *{font-family:Osaka,"Hiragino Kaku Gothic ProN","Hiragino Kaku Gothic Pro","Yu Gothic","Meiryo",sans-serif !important}
+
+/* iPhone表示修正（2026-12-29） */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.crunch-headright{min-width:0}
+@media screen and (max-width:700px){
+  .crunch-headright{flex:1 1 auto}
+  .crunch-nav{width:100%;max-width:190px}
+  .crunch-catlinks{white-space:normal;font-size:11px;line-height:1.6}
+  .crunch-copy{white-space:normal}
+}
