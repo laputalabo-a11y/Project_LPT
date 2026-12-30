@@ -1,6 +1,14 @@
 /* Project LPT - Google Analytics 4 */
 (function () {
   var measurementId = "G-QKZWBCWJC7";
+  // ?noanalytics=1 で開いたブラウザはGA4計測から除外する（管理人・確認作業用）
+  var gaOptOut = false;
+  try {
+    if (/[?&]noanalytics=1(&|$)/.test(window.location.search)) {
+      window.localStorage.setItem("lpt-noanalytics", "1");
+    }
+    gaOptOut = window.localStorage.getItem("lpt-noanalytics") === "1";
+  } catch (e) {}
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () {
     window.dataLayer.push(arguments);
@@ -8,12 +16,12 @@
   window.gtag("js", new Date());
   var currentPath = window.location.pathname || "/";
   var isSiteShell = currentPath === "/" || currentPath === "/index.html";
-  window.gtag("config", measurementId, { send_page_view: !isSiteShell });
+  if (!gaOptOut) window.gtag("config", measurementId, { send_page_view: !isSiteShell });
 
   var gaScript = document.createElement("script");
   gaScript.async = true;
   gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
-  document.head.appendChild(gaScript);
+  if (!gaOptOut) document.head.appendChild(gaScript);
 
   // DOM構築後に全ページ共通のVIEW表示を用意する
   function loadPageViews() {
