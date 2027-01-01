@@ -1034,3 +1034,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* リンク色統一（更新情報の赤・マウスオーバーで白） */
 body a,body a:visited{color:#f00 !important}
 body a:hover{color:#fff !important}
+
+/* 文字サイズ統一（2027-01-01）: 本文14px、記事タイトル24px、見出し22px・17px */
+body{font-size:14px}
+.frame-content{font-size:14px}
+.frame-content p,.frame-content li{font-size:14px}
+.frame-content h2{font-size:22px;line-height:1.5}
+.frame-content h3{font-size:17px;line-height:1.5}
+.frame-content>.article-title,.article-wrap h1.article-title{font-size:24px !important;line-height:1.5}
+.update-info h3{font-size:14px}
+.attention h3{font-size:12px}
+#daily-qa h3{font-size:17px}
+.home-intro{font-size:13px}
